@@ -4,9 +4,13 @@ Oficjalny dziennik zmian strony statusowej i devloga dla projektu **European Pro
 
 ## 📜 Changelog strony
 
+### 2026-12-30 — Kategorie na mobile (bez nowych stron)
+* **Dodano:** pasek zakładek/kategorii (**Przegląd**, **Mapa i lokacje**, **UI i Changelog**, **Wszystko**) w `index.html`, aby skrócić scrollowanie na telefonie bez rozbijania projektu na osobne podstrony.
+* **Zaktualizowano:** tłumaczenia nazw zakładek we wszystkich 7 językach (`pl`, `en`, `es`, `be`, `ru`, `uk`, `de`).
+
 ### 2026-12-30 — Rozmiar mapy, najdłuższa droga i skalowanie
 * **Zmieniono:** rozdzielono statystyki trasy na **Najdłuższą drogę** (`210 m` / `748,8 studów`) oraz **Łączny rozmiar mapy** (`~0,039 km²`, czyli `183,8 × 209,7 m` przy `Size = 656.6, 1, 748.8` i skali `1 stud = 0,28 m`).
-* **Zaktualizowano:** wpisy w sekcji changelog oraz tłumaczenia we wszystkich 7 językach (`pl`, `en`, `es`, `be`, `ru`, `uk`, `de`).
+* **Zaktualizowano:** wpisy w sekcji changelog oraz tłumaczenia we wszystkich 7 językach.
 
 ### 2026-12-30 — Galeria, minimapa i animacje
 * **Dodano:** galerię lokacji (Zajazd Schabowy oraz stacja paliw PolTank) z podglądem w lightboxie.
@@ -21,7 +25,7 @@ Oficjalny dziennik zmian strony statusowej i devloga dla projektu **European Pro
 * **Dodano:** przełącznik języków (`pl`, `en`, `es`, `be`, `ru`, `uk`, `de`).
 
 ## 📁 Pliki w repozytorium
-* `index.html` — główna strona devloga i statusu
+* `index.html` — główna strona devloga i statusu (z kategoriami w jednym pliku)
 * `README.md` — changelog strony i opis plików
 * `minipapa.png` — podgląd minimapy
 * `zdjeciazajazdschabowy.png` — ujęcie lokacji Zajazd Schabowy
