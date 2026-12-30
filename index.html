@@ -4,9 +4,26 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>European Professional Trucker Devlog & Status</title>
+
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#08060f" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "9e112ce4-2937-46d0-842b-f6edd3bd47ed",
+    });
+  });
+</script>
+
 <style>
 :root {
   --bg: #08060f;
@@ -38,7 +55,6 @@ body {
   min-height: 100vh;
   padding: 1.25rem 1rem 6.5rem;
 }
-
 @keyframes violetGradientFlow {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -50,7 +66,6 @@ body {
   60% { opacity: 0.15; }
   100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
 }
-
 .violet-anim-text {
   background: linear-gradient(110deg, #f3e8ff 0%, #d8b4fe 24%, #9333ea 52%, #581c87 78%, #e9d5ff 100%);
   background-size: 260% 260%;
@@ -59,9 +74,7 @@ body {
   background-clip: text;
   animation: violetGradientFlow 7s ease-in-out infinite;
 }
-
 .container { max-width: 1020px; margin: 0 auto; }
-
 .topbar { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 1.1rem; position: relative; z-index: 50; }
 .lang-dropdown { position: relative; display: inline-block; }
 .lang-btn {
@@ -77,7 +90,8 @@ body {
 .lang-dropdown.open .lang-btn .chevron { transform: rotate(180deg); }
 .lang-menu {
   position: absolute; top: calc(100% + 0.45rem); right: 0; min-width: 190px;
-  background: rgba(18, 12, 34, 0.94); border: 1px solid var(--border); border-radius: 14px; padding: 0.4rem;
+  background: rgba(18, 12, 34, 0.94); border: 1px solid var(--border); border-radius: 14px;
+  padding: 0.4rem;
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.15);
   display: none; flex-direction: column; gap: 0.2rem;
@@ -96,7 +110,6 @@ body {
   border: 1px solid rgba(192, 132, 252, 0.35); color: #fff; font-weight: 600;
 }
 .lang-option .flag { font-size: 1.15rem; line-height: 1; }
-
 header { text-align: center; margin-bottom: 1.5rem; padding: 0.5rem 0 0.25rem; }
 .badge {
   display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.95rem; border-radius: 999px;
@@ -112,8 +125,6 @@ header { text-align: center; margin-bottom: 1.5rem; padding: 0.5rem 0 0.25rem; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple-bright); box-shadow: 0 0 10px var(--purple); }
 h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.45rem; }
 .subtitle { color: var(--muted); font-size: 1.02rem; max-width: 620px; margin: 0 auto; }
-
-/* Górna nawigacja kategorii na desktopie */
 .cat-nav {
   position: sticky; top: 0.65rem; z-index: 40; display: flex; gap: 0.45rem; overflow-x: auto;
   scrollbar-width: none; padding: 0.45rem; margin-bottom: 1.25rem; border-radius: 16px;
@@ -132,13 +143,9 @@ h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0
   color: #fff; background: linear-gradient(90deg, var(--violet-dark), var(--purple));
   border-color: rgba(192, 132, 252, 0.5); box-shadow: 0 0 16px rgba(168, 85, 247, 0.28);
 }
-
-/* Dolny dok Violet Prism (tylko na telefonie / małych ekranach) */
 .prism-dock { display: none; }
-
 .section-panel { display: none; }
 .section-panel.active { display: block; animation: fadeDown 0.2s ease; }
-
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 1.1rem; margin-bottom: 1.15rem; }
 .card {
   background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.35rem 1.45rem;
@@ -160,55 +167,21 @@ h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0
 }
 .stat-big { font-size: 2.35rem; font-weight: 800; line-height: 1.1; }
 .stat-label { color: var(--muted); font-size: 0.88rem; margin-top: 0.32rem; }
-
-/* Karta odliczania do V0.35 Early Dev */
 .countdown-card {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
+  position: relative; overflow: hidden; text-align: center;
   border-color: rgba(192, 132, 252, 0.42);
   background: linear-gradient(135deg, rgba(46, 16, 101, 0.56), rgba(18, 12, 36, 0.72));
   box-shadow: 0 12px 38px rgba(0, 0, 0, 0.45), 0 0 28px rgba(147, 51, 234, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
-.countdown-card h2 {
-  justify-content: center;
-  gap: 0.65rem;
-  margin-bottom: 0.35rem;
-}
-.countdown-sub {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin-bottom: 1.1rem;
-}
-.countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-  max-width: 560px;
-  margin: 0 auto;
-}
+.countdown-card h2 { justify-content: center; gap: 0.65rem; margin-bottom: 0.35rem; }
+.countdown-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.1rem; }
+.countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; max-width: 560px; margin: 0 auto; }
 .cd-box {
-  background: rgba(10, 6, 22, 0.62);
-  border: 1px solid rgba(192, 132, 252, 0.28);
-  border-radius: 16px;
-  padding: 0.85rem 0.5rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: rgba(10, 6, 22, 0.62); border: 1px solid rgba(192, 132, 252, 0.28);
+  border-radius: 16px; padding: 0.85rem 0.5rem; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-.cd-value {
-  font-size: clamp(1.6rem, 4vw, 2.3rem);
-  font-weight: 800;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-.cd-label {
-  margin-top: 0.25rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
+.cd-value { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cd-label { margin-top: 0.25rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .progress-item { margin-bottom: 1rem; }
 .progress-item:last-child { margin-bottom: 0; }
 .progress-header { display: flex; justify-content: space-between; font-size: 0.94rem; margin-bottom: 0.38rem; }
@@ -219,8 +192,6 @@ h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0
 }
 .progress-bar { width: 100%; height: 11px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 999px; overflow: hidden; }
 .progress-fill { height: 100%; background: linear-gradient(90deg, var(--violet-dark), var(--purple), var(--violet-light)); border-radius: 999px; box-shadow: 0 0 14px var(--purple-glow); transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-
-/* Galeria */
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
 .gallery-card {
   margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(192, 132, 252, 0.28);
@@ -231,8 +202,6 @@ h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0
 .gallery-caption { padding: 0.72rem 0.95rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
 .gallery-title { font-weight: 700; font-size: 0.95rem; color: #f3efff; }
 .gallery-hint { font-size: 0.78rem; color: var(--purple-bright); font-weight: 600; }
-
-/* Changelog */
 .changelog-entry { border-left: 3px solid var(--purple); padding-left: 1.15rem; margin-top: 0.35rem; position: relative; }
 .changelog-entry::before { content: ""; position: absolute; left: -7px; top: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--purple-bright); box-shadow: 0 0 12px var(--purple); }
 .changelog-entry h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.15rem; }
@@ -252,51 +221,30 @@ h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0
   padding: 0.18rem 0.55rem; border-radius: 6px; background: rgba(168, 85, 247, 0.22);
   border: 1px solid rgba(192, 132, 252, 0.35); color: #e9d5ff; white-space: nowrap;
 }
-
-/* Lightbox */
 .lightbox {
   position: fixed; inset: 0; background: rgba(6, 4, 14, 0.9); display: none; align-items: center; justify-content: center;
   padding: 1.5rem; z-index: 120; backdrop-filter: blur(8px);
 }
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 95vw; max-height: 86vh; border-radius: 16px; border: 2px solid var(--purple-bright); box-shadow: 0 0 36px var(--purple-glow); }
-
 footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top: 2.2rem; padding-top: 1.15rem; border-top: 1px solid rgba(255, 255, 255, 0.06); }
-
 @media (max-width: 768px) {
   body { padding-bottom: 6.4rem; }
   .cat-nav { display: none; }
-
   .prism-dock {
-    position: fixed;
-    left: 50%;
-    bottom: max(0.7rem, env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    z-index: 80;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.35rem;
-    width: min(94vw, 460px);
-    padding: 0.45rem 0.55rem;
-    border-radius: 999px;
-    overflow: hidden;
+    position: fixed; left: 50%; bottom: max(0.7rem, env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 80; display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem;
+    width: min(94vw, 460px); padding: 0.45rem 0.55rem; border-radius: 999px; overflow: hidden;
     background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(24, 16, 46, 0.72) 45%, rgba(88, 28, 135, 0.34));
     border: 1px solid rgba(216, 180, 254, 0.42);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    box-shadow:
-      0 14px 36px rgba(0, 0, 0, 0.6),
-      0 0 26px rgba(147, 51, 234, 0.28),
-      inset 0 1px 0 rgba(243, 232, 255, 0.45);
+    backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 26px rgba(147, 51, 234, 0.28), inset 0 1px 0 rgba(243, 232, 255, 0.45);
   }
   .prism-dock::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    width: 45%;
+    content: ""; position: absolute; inset: 0; width: 45%;
     background: linear-gradient(90deg, transparent, rgba(233, 213, 255, 0.35), rgba(147, 51, 234, 0.22), transparent);
-    pointer-events: none;
-    animation: prismSweep 6.5s ease-in-out infinite;
+    pointer-events: none; animation: prismSweep 6.5s ease-in-out infinite;
   }
   .dock-btn {
     position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -304,22 +252,13 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
     background: transparent; color: var(--muted); font-family: inherit; font-size: 0.68rem; font-weight: 700;
     cursor: pointer; transition: all 0.18s ease;
   }
-  .dock-icon {
-    width: 24px; height: 24px; object-fit: contain; mix-blend-mode: screen;
-    filter: brightness(0.78) saturate(1.2); transition: transform 0.18s ease, filter 0.18s ease;
-  }
+  .dock-icon { width: 24px; height: 24px; object-fit: contain; mix-blend-mode: screen; filter: brightness(0.78) saturate(1.2); transition: transform 0.18s ease, filter 0.18s ease; }
   .dock-btn.active {
-    color: #fff;
-    background: linear-gradient(180deg, rgba(192, 132, 252, 0.28), rgba(88, 28, 135, 0.52));
-    border-color: rgba(216, 180, 254, 0.45);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 14px rgba(168, 85, 247, 0.35);
+    color: #fff; background: linear-gradient(180deg, rgba(192, 132, 252, 0.28), rgba(88, 28, 135, 0.52));
+    border-color: rgba(216, 180, 254, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 14px rgba(168, 85, 247, 0.35);
   }
-  .dock-btn.active .dock-icon {
-    transform: translateY(-1px) scale(1.06);
-    filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.85));
-  }
+  .dock-btn.active .dock-icon { transform: translateY(-1px) scale(1.06); filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.85)); }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .violet-anim-text, .badge [data-i18n="badge"], .card h2 > span:first-child,
   .progress-header strong, .changelog-list strong, .prism-dock::before { animation: none; }
@@ -359,16 +298,15 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
   </header>
 
   <nav class="cat-nav" aria-label="Kategorie">
-    <button class="cat-btn active" type="button" data-cat="overview" data-i18n="cat_overview">📊 Przegląd</button>
-    <button class="cat-btn" type="button" data-cat="map" data-i18n="cat_map">🗺️ Lokacje</button>
-    <button class="cat-btn" type="button" data-cat="devlog" data-i18n="cat_devlog">📝 UI i Changelog</button>
-    <button class="cat-btn" type="button" data-cat="all" data-i18n="cat_all">📜 Wszystko</button>
+    <button class="cat-btn active" type="button" data-cat="overview" data-i18n="cat_overview">Przegląd</button>
+    <button class="cat-btn" type="button" data-cat="map" data-i18n="cat_map">Lokacje</button>
+    <button class="cat-btn" type="button" data-cat="devlog" data-i18n="cat_devlog">UI i Changelog</button>
+    <button class="cat-btn" type="button" data-cat="all" data-i18n="cat_all">Wszystko</button>
   </nav>
 
-  <!-- KATEGORIA 1: PRZEGLĄD -->
   <section class="section-panel active" data-panel="overview">
     <div class="card countdown-card">
-      <h2><span data-i18n="cd_title">Odliczanie do V0.35 Early Dev</span> <span class="card-icon">⏳</span></h2>
+      <h2><span data-i18n="cd_title">Odliczanie do V0.35 Early Dev</span> <span class="card-icon">⏱️</span></h2>
       <p class="countdown-sub" id="countdownSub" data-i18n="cd_sub">Premiera dzisiaj o 15:00. Szczegóły aktualizacji pozostają tajemnicą.</p>
       <div class="countdown-grid" id="countdownGrid">
         <div class="cd-box"><div class="cd-value violet-anim-text" id="cdDays">00</div><div class="cd-label" data-i18n="cd_days">Dni</div></div>
@@ -385,19 +323,16 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
         <div class="stat-label" data-i18n="card_progress_label">Szacowany stan ukończenia do wersji 1.0</div>
         <div class="progress-bar" style="margin-top: 1rem;"><div class="progress-fill" style="width: 8%;"></div></div>
       </div>
-
       <div class="card">
         <h2><span data-i18n="card_road_title">Najdłuższa droga</span> <span class="card-icon">🛣️</span></h2>
         <div class="stat-big violet-anim-text">210 m</div>
         <div class="stat-label" data-i18n="card_road_label">748,8 studów (skala Roblox: 1 stud = 0,28 m)</div>
       </div>
-
       <div class="card">
-        <h2><span data-i18n="card_map_size_title">Łączny rozmiar mapy</span> <span class="card-icon">📐</span></h2>
+        <h2><span data-i18n="card_map_size_title">Łączny rozmiar mapy</span> <span class="card-icon">🗺️</span></h2>
         <div class="stat-big violet-anim-text">~0,039 km²</div>
         <div class="stat-label" data-i18n="card_map_size_label">183,8 × 209,7 m (656,6 × 748,8 studów)</div>
       </div>
-
       <div class="card">
         <h2><span data-i18n="card_vehicles_title">Pojazdy i lokacje</span> <span class="card-icon">🚛</span></h2>
         <div class="stat-big violet-anim-text">1 + 1</div>
@@ -406,10 +341,9 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
     </div>
   </section>
 
-  <!-- KATEGORIA 2: LOKACJE -->
   <section class="section-panel" data-panel="map">
     <div class="card">
-      <h2><span data-i18n="gallery_title">Lokalizacje w grze</span> <span class="card-icon">📸</span></h2>
+      <h2><span data-i18n="gallery_title">Lokalizacje w grze</span> <span class="card-icon">📍</span></h2>
       <div class="gallery-grid">
         <figure class="gallery-card" data-full="zdjeciazajazdschabowy.png">
           <img src="zdjeciazajazdschabowy.png" alt="Zajazd Schabowy">
@@ -429,7 +363,6 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
     </div>
   </section>
 
-  <!-- KATEGORIA 3: UI I CHANGELOG -->
   <section class="section-panel" data-panel="devlog">
     <div class="card">
       <h2><span data-i18n="ui_title">Postęp projektowania interfejsu (UI)</span> <span class="card-icon">🖥️</span></h2>
@@ -446,7 +379,6 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
         <div class="progress-bar"><div class="progress-fill" style="width: 10%;"></div></div>
       </div>
     </div>
-
     <div class="card">
       <h2><span data-i18n="changelog_title">Dziennik zmian (Changelog)</span> <span class="card-icon">📝</span></h2>
       <div class="changelog-entry">
@@ -464,12 +396,9 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
     </div>
   </section>
 
-  <footer data-i18n="footer">
-    Aktualizowano: 30 grudnia 2026 · European Professional Trucker
-  </footer>
+  <footer data-i18n="footer">Aktualizowano: 30 grudnia 2026 · European Professional Trucker</footer>
 </div>
 
-<!-- Dolny dok Violet Prism (mobile) -->
 <nav class="prism-dock" aria-label="Nawigacja dolna">
   <button class="dock-btn active" type="button" data-cat="overview">
     <img class="dock-icon" src="overviewicon.png" alt="">
@@ -494,13 +423,12 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
 </div>
 
 <script>
-// Premiera V0.35 Early Dev: 30 grudnia 2026, godz. 15:00 CET
 const RELEASE_DATE = new Date("2026-12-30T15:00:00+01:00").getTime();
 
 const translations = {
   pl: {
     badge: "WERSJA 0.15 EARLY DEV", subtitle: "Oficjalny status prac, postęp projektu i dziennik zmian (Changelog)",
-    cat_overview: "📊 Przegląd", cat_map: "🗺️ Lokacje", cat_devlog: "📝 UI i Changelog", cat_all: "📜 Wszystko",
+    cat_overview: "Przegląd", cat_map: "Lokacje", cat_devlog: "UI i Changelog", cat_all: "Wszystko",
     dock_overview: "Przegląd", dock_map: "Lokacje", dock_devlog: "Changelog", dock_all: "Wszystko",
     cd_title: "Odliczanie do V0.35 Early Dev", cd_sub: "Premiera dzisiaj o 15:00. Szczegóły aktualizacji pozostają tajemnicą.",
     cd_days: "Dni", cd_hours: "Godz.", cd_minutes: "Min.", cd_seconds: "Sek.", cd_live: "Wersja V0.35 Early Dev jest już dostępna!",
@@ -522,7 +450,7 @@ const translations = {
   },
   en: {
     badge: "VERSION 0.15 EARLY DEV", subtitle: "Official development status, project progress, and changelog",
-    cat_overview: "📊 Overview", cat_map: "🗺️ Locations", cat_devlog: "📝 UI & Changelog", cat_all: "📜 All",
+    cat_overview: "Overview", cat_map: "Locations", cat_devlog: "UI & Changelog", cat_all: "All",
     dock_overview: "Overview", dock_map: "Locations", dock_devlog: "Changelog", dock_all: "All",
     cd_title: "Countdown to V0.35 Early Dev", cd_sub: "Launching today at 15:00. Update details remain under wraps.",
     cd_days: "Days", cd_hours: "Hrs", cd_minutes: "Min", cd_seconds: "Sec", cd_live: "V0.35 Early Dev is now live!",
@@ -544,7 +472,7 @@ const translations = {
   },
   es: {
     badge: "VERSIÓN 0.15 EARLY DEV", subtitle: "Estado oficial del desarrollo, progreso del proyecto y registro de cambios",
-    cat_overview: "📊 Resumen", cat_map: "🗺️ Lugares", cat_devlog: "📝 UI y Changelog", cat_all: "📜 Todo",
+    cat_overview: "Resumen", cat_map: "Lugares", cat_devlog: "UI y Changelog", cat_all: "Todo",
     dock_overview: "Resumen", dock_map: "Lugares", dock_devlog: "Changelog", dock_all: "Todo",
     cd_title: "Cuenta atrás para V0.35 Early Dev", cd_sub: "Lanzamiento hoy a las 15:00. Los detalles siguen en secreto.",
     cd_days: "Días", cd_hours: "Hrs", cd_minutes: "Min", cd_seconds: "Seg", cd_live: "¡V0.35 Early Dev ya está disponible!",
@@ -566,7 +494,7 @@ const translations = {
   },
   be: {
     badge: "ВЭРСІЯ 0.15 EARLY DEV", subtitle: "Афіцыйны статус распрацоўкі, прагрэс праекта і спіс змяненняў",
-    cat_overview: "📊 Агляд", cat_map: "🗺️ Лакацыі", cat_devlog: "📝 UI і Changelog", cat_all: "📜 Усё",
+    cat_overview: "Агляд", cat_map: "Лакацыі", cat_devlog: "UI і Changelog", cat_all: "Усё",
     dock_overview: "Агляд", dock_map: "Лакацыі", dock_devlog: "Changelog", dock_all: "Усё",
     cd_title: "Адлік да V0.35 Early Dev", cd_sub: "Рэліз сёння а 15:00. Падрабязнасці застаюцца ў таямніцы.",
     cd_days: "Дні", cd_hours: "Гадз.", cd_minutes: "Хв.", cd_seconds: "Сек.", cd_live: "Версія V0.35 Early Dev ужо даступная!",
@@ -581,14 +509,14 @@ const translations = {
     cl_vehicles: "Дададзены 1 грузавік (<strong>Sania</strong>) і 1 прычэп.",
     cl_physics: "Дададзена базавая рэалістычная фізіка язды грузавіка і прычэпа (будзе дапрацоўвацца).",
     cl_fx: "Дададзены пыл з-пад колаў і сістэма забруджвання грузавіка і паўпрычэпа.",
-    cl_map: "Самая доўгая дарога — <strong>748,8 стадаў (~210 м)</strong>, агульны памер карты — <strong>~0,039 км²</strong> (656,6 × 748,8 стадаў).",
+    cl_map: "Самая доўгая дарога — <strong>748,8 стадаў (~210 м)</strong>, агульны памер карты <strong>~0,039 км²</strong> (656,6 × 748,8 стадаў).",
     cl_locations: "Дададзена прыдарожная карчма <strong>Zajazd Schabowy</strong> і запраўка <strong>PolTank</strong>.",
     cl_ui: "Праца над інтэрфейсам: Меню грузавіка (70%), Стартавае меню (30%), Інтэрфейс (10%).",
     footer: "Абноўлена: 30 снежня 2026 · European Professional Trucker"
   },
   ru: {
     badge: "ВЕРСИЯ 0.15 EARLY DEV", subtitle: "Официальный статус разработки, прогресс проекта и список изменений",
-    cat_overview: "📊 Обзор", cat_map: "🗺️ Локации", cat_devlog: "📝 UI и Changelog", cat_all: "📜 Всё",
+    cat_overview: "Обзор", cat_map: "Локации", cat_devlog: "UI и Changelog", cat_all: "Всё",
     dock_overview: "Обзор", dock_map: "Локации", dock_devlog: "Changelog", dock_all: "Всё",
     cd_title: "Отсчёт до V0.35 Early Dev", cd_sub: "Релиз сегодня в 15:00. Подробности остаются в секрете.",
     cd_days: "Дни", cd_hours: "Час.", cd_minutes: "Мин.", cd_seconds: "Сек.", cd_live: "Версия V0.35 Early Dev уже доступна!",
@@ -603,14 +531,14 @@ const translations = {
     cl_vehicles: "Добавлен 1 грузовик (<strong>Sania</strong>) и 1 прицеп.",
     cl_physics: "Внедрена базовая реалистичная физика вождения грузовика и прицепа (будет дорабатываться).",
     cl_fx: "Добавлена пыль из-под колес и система загрязнения грузовика и полуприцепа.",
-    cl_map: "Самая длинная дорога — <strong>748,8 стадов (~210 м)</strong>, общий размер карты — <strong>~0,039 км²</strong> (656,6 × 748,8 стадов).",
+    cl_map: "Самая длинная дорога — <strong>748,8 стадов (~210 м)</strong>, общий размер карты <strong>~0,039 км²</strong> (656,6 × 748,8 стадов).",
     cl_locations: "Добавлена придорожная корчма <strong>Zajazd Schabowy</strong> и заправка <strong>PolTank</strong>.",
     cl_ui: "Работа над интерфейсом: Меню грузовика (70%), Стартовое меню (30%), Интерфейс (10%).",
     footer: "Обновлено: 30 декабря 2026 · European Professional Trucker"
   },
   uk: {
     badge: "ВЕРСІЯ 0.15 EARLY DEV", subtitle: "Офіційний статус розробки, прогрес проєкту та список змін",
-    cat_overview: "📊 Огляд", cat_map: "🗺️ Локації", cat_devlog: "📝 UI і Changelog", cat_all: "📜 Усе",
+    cat_overview: "Огляд", cat_map: "Локації", cat_devlog: "UI і Changelog", cat_all: "Усе",
     dock_overview: "Огляд", dock_map: "Локації", dock_devlog: "Changelog", dock_all: "Усе",
     cd_title: "Відлік до V0.35 Early Dev", cd_sub: "Реліз сьогодні о 15:00. Деталі залишаються в таємниці.",
     cd_days: "Дні", cd_hours: "Год.", cd_minutes: "Хв.", cd_seconds: "Сек.", cd_live: "Версія V0.35 Early Dev уже доступна!",
@@ -625,14 +553,14 @@ const translations = {
     cl_vehicles: "Додано 1 вантажівку (<strong>Sania</strong>) та 1 причіп.",
     cl_physics: "Впроваджено базову реалістичну фізику водіння вантажівки та причепа (буде допрацьовуватися).",
     cl_fx: "Додано пил з-під коліс та систему забруднення вантажівки і напівпричепа.",
-    cl_map: "Найдовша дорога — <strong>748,8 стадів (~210 м)</strong>, загальний розмір мапи — <strong>~0,039 км²</strong> (656,6 × 748,8 стадів).",
+    cl_map: "Найдовша дорога — <strong>748,8 стадів (~210 м)</strong>, загальний розмір мапи <strong>~0,039 км²</strong> (656,6 × 748,8 стадів).",
     cl_locations: "Додано придорожню корчму <strong>Zajazd Schabowy</strong> та АЗС <strong>PolTank</strong>.",
     cl_ui: "Робота над інтерфейсом: Меню вантажівки (70%), Стартове меню (30%), Інтерфейс (10%).",
     footer: "Оновлено: 30 грудня 2026 · European Professional Trucker"
   },
   de: {
     badge: "VERSION 0.15 EARLY DEV", subtitle: "Offizieller Entwicklungsstatus, Projektfortschritt und Changelog",
-    cat_overview: "📊 Übersicht", cat_map: "🗺️ Orte", cat_devlog: "📝 UI & Changelog", cat_all: "📜 Alle",
+    cat_overview: "Übersicht", cat_map: "Orte", cat_devlog: "UI & Changelog", cat_all: "Alle",
     dock_overview: "Übersicht", dock_map: "Orte", dock_devlog: "Changelog", dock_all: "Alle",
     cd_title: "Countdown bis V0.35 Early Dev", cd_sub: "Release heute um 15:00. Details bleiben geheim.",
     cd_days: "Tage", cd_hours: "Std.", cd_minutes: "Min.", cd_seconds: "Sek.", cd_live: "V0.35 Early Dev ist jetzt verfügbar!",
@@ -672,17 +600,32 @@ function setLanguage(lang) {
   options.forEach(opt => {
     const isActive = opt.dataset.lang === lang;
     opt.classList.toggle('active', isActive);
-    if (isActive) { currentFlag.textContent = opt.dataset.flag; currentLangName.textContent = opt.dataset.name; }
+    if (isActive) {
+      currentFlag.textContent = opt.dataset.flag;
+      currentLangName.textContent = opt.dataset.name;
+    }
   });
   localStorage.setItem('ept_lang', lang);
   updateCountdown();
 }
 
-langBtn.addEventListener('click', (e) => { e.stopPropagation(); const isOpen = dropdown.classList.toggle('open'); langBtn.setAttribute('aria-expanded', isOpen); });
-options.forEach(opt => { opt.addEventListener('click', () => { setLanguage(opt.dataset.lang); dropdown.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); }); });
-document.addEventListener('click', () => { dropdown.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); });
+langBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const isOpen = dropdown.classList.toggle('open');
+  langBtn.setAttribute('aria-expanded', String(isOpen));
+});
+options.forEach(opt => {
+  opt.addEventListener('click', () => {
+    setLanguage(opt.dataset.lang);
+    dropdown.classList.remove('open');
+    langBtn.setAttribute('aria-expanded', 'false');
+  });
+});
+document.addEventListener('click', () => {
+  dropdown.classList.remove('open');
+  langBtn.setAttribute('aria-expanded', 'false');
+});
 
-/* Odliczanie do V0.35 Early Dev */
 const cdDays = document.getElementById('cdDays');
 const cdHours = document.getElementById('cdHours');
 const cdMinutes = document.getElementById('cdMinutes');
@@ -690,7 +633,6 @@ const cdSeconds = document.getElementById('cdSeconds');
 const countdownSub = document.getElementById('countdownSub');
 
 function pad(n) { return String(n).padStart(2, '0'); }
-
 function updateCountdown() {
   const diff = RELEASE_DATE - Date.now();
   const dict = translations[currentLang] || translations.pl;
@@ -713,11 +655,9 @@ function updateCountdown() {
   countdownSub.textContent = dict.cd_sub;
 }
 
-/* Synchronizacja kategorii: górny pasek + dolny dok Violet Prism */
 const catButtons = document.querySelectorAll('.cat-btn');
 const dockButtons = document.querySelectorAll('.dock-btn');
 const panels = document.querySelectorAll('.section-panel');
-
 function activateCategory(cat) {
   catButtons.forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
   dockButtons.forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
@@ -727,17 +667,28 @@ function activateCategory(cat) {
 catButtons.forEach(btn => btn.addEventListener('click', () => activateCategory(btn.dataset.cat)));
 dockButtons.forEach(btn => btn.addEventListener('click', () => activateCategory(btn.dataset.cat)));
 
-/* Lightbox */
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 document.querySelectorAll('.gallery-card').forEach(card => {
-  card.addEventListener('click', () => { lightboxImg.src = card.dataset.full; lightbox.classList.add('open'); });
+  card.addEventListener('click', () => {
+    lightboxImg.src = card.dataset.full;
+    lightbox.classList.add('open');
+  });
 });
-lightbox.addEventListener('click', () => { lightbox.classList.remove('open'); lightboxImg.src = ''; });
+lightbox.addEventListener('click', () => {
+  lightbox.classList.remove('open');
+  lightboxImg.src = "";
+});
 
 setLanguage(currentLang);
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
