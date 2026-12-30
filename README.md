@@ -4,7 +4,7 @@ Oficjalny dziennik zmian strony statusowej i devloga dla projektu **European Pro
 
 ## 📜 Changelog strony
 
-### 2026-12-30 — Kategorie na mobile (bez nowych stron)
+### 2026-12-30 — Wsparcie Mobilne
 * **Dodano:** pasek zakładek/kategorii (**Przegląd**, **Mapa i lokacje**, **UI i Changelog**, **Wszystko**) w `index.html`, aby skrócić scrollowanie na telefonie bez rozbijania projektu na osobne podstrony.
 * **Zaktualizowano:** tłumaczenia nazw zakładek we wszystkich 7 językach (`pl`, `en`, `es`, `be`, `ru`, `uk`, `de`).
 
