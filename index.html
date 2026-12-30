@@ -4,28 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>European Professional Trucker Devlog & Status</title>
-
-<link rel="manifest" href="./manifest.json" />
-<link rel="icon" type="image/png" href="./logoapp.png" />
-<link rel="apple-touch-icon" href="./logoapp.png" />
+<link rel="manifest" href="manifest.json" />
 <meta name="theme-color" content="#08060f" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
   OneSignalDeferred.push(async function(OneSignal) {
     await OneSignal.init({
-      appId: "9e112ce4-2937-46d0-842b-f6edd3bd47ed",
+      appId: "9e112ce4-2937-46d0-842b-f6edd3bd47ed"
     });
   });
 </script>
-
 <style>
 :root {
   --bg: #08060f;
@@ -57,6 +51,7 @@ body {
   min-height: 100vh;
   padding: 1.25rem 1rem 6.5rem;
 }
+
 @keyframes violetGradientFlow {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -68,6 +63,7 @@ body {
   60% { opacity: 0.15; }
   100% { transform: translateX(240%) skewX(-18deg); opacity: 0; }
 }
+
 .violet-anim-text {
   background: linear-gradient(110deg, #f3e8ff 0%, #d8b4fe 24%, #9333ea 52%, #581c87 78%, #e9d5ff 100%);
   background-size: 260% 260%;
@@ -76,7 +72,9 @@ body {
   background-clip: text;
   animation: violetGradientFlow 7s ease-in-out infinite;
 }
+
 .container { max-width: 1020px; margin: 0 auto; }
+
 .topbar { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 1.1rem; position: relative; z-index: 50; }
 .lang-dropdown { position: relative; display: inline-block; }
 .lang-btn {
@@ -92,8 +90,7 @@ body {
 .lang-dropdown.open .lang-btn .chevron { transform: rotate(180deg); }
 .lang-menu {
   position: absolute; top: calc(100% + 0.45rem); right: 0; min-width: 190px;
-  background: rgba(18, 12, 34, 0.94); border: 1px solid var(--border); border-radius: 14px;
-  padding: 0.4rem;
+  background: rgba(18, 12, 34, 0.94); border: 1px solid var(--border); border-radius: 14px; padding: 0.4rem;
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(168, 85, 247, 0.15);
   display: none; flex-direction: column; gap: 0.2rem;
@@ -112,6 +109,7 @@ body {
   border: 1px solid rgba(192, 132, 252, 0.35); color: #fff; font-weight: 600;
 }
 .lang-option .flag { font-size: 1.15rem; line-height: 1; }
+
 header { text-align: center; margin-bottom: 1.5rem; padding: 0.5rem 0 0.25rem; }
 .badge {
   display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.35rem 0.95rem; border-radius: 999px;
@@ -119,7 +117,7 @@ header { text-align: center; margin-bottom: 1.5rem; padding: 0.5rem 0 0.25rem; }
   font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   margin-bottom: 0.8rem; box-shadow: 0 0 22px rgba(168, 85, 247, 0.22);
 }
-.badge [data-i18n="badge"] {
+.badge [data-i18n="badge"], .badge #versionBadgeText {
   background: linear-gradient(90deg, #f3e8ff, #c084fc, #6b21a8, #e9d5ff);
   background-size: 240% 240%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   background-clip: text; animation: violetGradientFlow 6s ease-in-out infinite;
@@ -127,6 +125,7 @@ header { text-align: center; margin-bottom: 1.5rem; padding: 0.5rem 0 0.25rem; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--purple-bright); box-shadow: 0 0 10px var(--purple); }
 h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 0.45rem; }
 .subtitle { color: var(--muted); font-size: 1.02rem; max-width: 620px; margin: 0 auto; }
+
 .cat-nav {
   position: sticky; top: 0.65rem; z-index: 40; display: flex; gap: 0.45rem; overflow-x: auto;
   scrollbar-width: none; padding: 0.45rem; margin-bottom: 1.25rem; border-radius: 16px;
@@ -145,9 +144,11 @@ h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0
   color: #fff; background: linear-gradient(90deg, var(--violet-dark), var(--purple));
   border-color: rgba(192, 132, 252, 0.5); box-shadow: 0 0 16px rgba(168, 85, 247, 0.28);
 }
+
 .prism-dock { display: none; }
 .section-panel { display: none; }
 .section-panel.active { display: block; animation: fadeDown 0.2s ease; }
+
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 1.1rem; margin-bottom: 1.15rem; }
 .card {
   background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.35rem 1.45rem;
@@ -169,6 +170,7 @@ h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0
 }
 .stat-big { font-size: 2.35rem; font-weight: 800; line-height: 1.1; }
 .stat-label { color: var(--muted); font-size: 0.88rem; margin-top: 0.32rem; }
+
 .countdown-card {
   position: relative; overflow: hidden; text-align: center;
   border-color: rgba(192, 132, 252, 0.42);
@@ -184,6 +186,15 @@ h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0
 }
 .cd-value { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .cd-label { margin-top: 0.25rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+.roadmap-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.65rem; }
+.roadmap-list li {
+  padding: 0.7rem 0.85rem; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-soft); font-size: 0.93rem; color: #e4ddf7;
+}
+.roadmap-list strong { color: var(--violet-light); display: block; margin-bottom: 0.25rem; }
+.roadmap-sublist { list-style: disc; margin-left: 1.15rem; margin-top: 0.25rem; color: var(--muted); font-size: 0.88rem; }
+
 .progress-item { margin-bottom: 1rem; }
 .progress-item:last-child { margin-bottom: 0; }
 .progress-header { display: flex; justify-content: space-between; font-size: 0.94rem; margin-bottom: 0.38rem; }
@@ -194,17 +205,20 @@ h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0
 }
 .progress-bar { width: 100%; height: 11px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 999px; overflow: hidden; }
 .progress-fill { height: 100%; background: linear-gradient(90deg, var(--violet-dark), var(--purple), var(--violet-light)); border-radius: 999px; box-shadow: 0 0 14px var(--purple-glow); transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
 .gallery-card {
   margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(192, 132, 252, 0.28);
   background: rgba(12, 8, 24, 0.65); cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .gallery-card:hover { transform: translateY(-3px); border-color: var(--purple-bright); box-shadow: 0 10px 26px rgba(168, 85, 247, 0.24); }
-.gallery-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
-.gallery-caption { padding: 0.72rem 0.95rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-.gallery-title { font-weight: 700; font-size: 0.95rem; color: #f3efff; }
-.gallery-hint { font-size: 0.78rem; color: var(--purple-bright); font-weight: 600; }
-.changelog-entry { border-left: 3px solid var(--purple); padding-left: 1.15rem; margin-top: 0.35rem; position: relative; }
+.gallery-card img { width: 100%; height: 185px; object-fit: cover; display: block; }
+.gallery-caption { padding: 0.65rem 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.gallery-title { font-weight: 700; font-size: 0.9rem; color: #f3efff; }
+.gallery-hint { font-size: 0.74rem; color: var(--purple-bright); font-weight: 600; white-space: nowrap; }
+
+.changelog-entry { border-left: 3px solid var(--purple); padding-left: 1.15rem; margin-top: 0.5rem; margin-bottom: 1.5rem; position: relative; }
+.changelog-entry:last-child { margin-bottom: 0.2rem; }
 .changelog-entry::before { content: ""; position: absolute; left: -7px; top: 4px; width: 11px; height: 11px; border-radius: 50%; background: var(--purple-bright); box-shadow: 0 0 12px var(--purple); }
 .changelog-entry h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.15rem; }
 .version-meta { color: var(--muted); font-size: 0.86rem; margin-bottom: 0.85rem; }
@@ -223,24 +237,28 @@ h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0
   padding: 0.18rem 0.55rem; border-radius: 6px; background: rgba(168, 85, 247, 0.22);
   border: 1px solid rgba(192, 132, 252, 0.35); color: #e9d5ff; white-space: nowrap;
 }
+.hidden-entry { display: none; }
+.hidden-entry.unlocked { display: block; animation: fadeDown 0.25s ease; }
+
 .lightbox {
   position: fixed; inset: 0; background: rgba(6, 4, 14, 0.9); display: none; align-items: center; justify-content: center;
   padding: 1.5rem; z-index: 120; backdrop-filter: blur(8px);
 }
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 95vw; max-height: 86vh; border-radius: 16px; border: 2px solid var(--purple-bright); box-shadow: 0 0 36px var(--purple-glow); }
+
 footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top: 2.2rem; padding-top: 1.15rem; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+
 @media (max-width: 768px) {
   body { padding-bottom: 6.4rem; }
   .cat-nav { display: none; }
   .prism-dock {
-    position: fixed; left: 50%; bottom: max(0.7rem, env(safe-area-inset-bottom));
-    transform: translateX(-50%); z-index: 80; display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem;
+    position: fixed; left: 50%; bottom: max(0.7rem, env(safe-area-inset-bottom)); transform: translateX(-50%);
+    z-index: 80; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem;
     width: min(94vw, 460px); padding: 0.45rem 0.55rem; border-radius: 999px; overflow: hidden;
     background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(24, 16, 46, 0.72) 45%, rgba(88, 28, 135, 0.34));
-    border: 1px solid rgba(216, 180, 254, 0.42);
-    backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid rgba(216, 180, 254, 0.42); backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 26px rgba(147, 51, 234, 0.28), inset 0 1px 0 rgba(243, 232, 255, 0.45);
   }
   .prism-dock::before {
@@ -261,8 +279,9 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
   }
   .dock-btn.active .dock-icon { transform: translateY(-1px) scale(1.06); filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.85)); }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .violet-anim-text, .badge [data-i18n="badge"], .card h2 > span:first-child,
+  .violet-anim-text, .badge #versionBadgeText, .card h2 > span:first-child,
   .progress-header strong, .changelog-list strong, .prism-dock::before { animation: none; }
 }
 @media (max-width: 600px) {
@@ -294,28 +313,49 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
   </div>
 
   <header>
-    <div class="badge"><span class="dot"></span> <span data-i18n="badge">WERSJA 0.15 EARLY DEV</span></div>
+    <div class="badge"><span class="dot"></span> <span id="versionBadgeText">WERSJA 0.15 EARLY DEV</span></div>
     <h1 class="violet-anim-text">European Professional Trucker</h1>
     <p class="subtitle" data-i18n="subtitle">Oficjalny status prac, postęp projektu i dziennik zmian (Changelog)</p>
   </header>
 
   <nav class="cat-nav" aria-label="Kategorie">
-    <button class="cat-btn active" type="button" data-cat="overview" data-i18n="cat_overview">Przegląd</button>
-    <button class="cat-btn" type="button" data-cat="map" data-i18n="cat_map">Lokacje</button>
-    <button class="cat-btn" type="button" data-cat="devlog" data-i18n="cat_devlog">UI i Changelog</button>
-    <button class="cat-btn" type="button" data-cat="all" data-i18n="cat_all">Wszystko</button>
+    <button class="cat-btn active" type="button" data-cat="overview" data-i18n="cat_overview">📊 Przegląd</button>
+    <button class="cat-btn" type="button" data-cat="map" data-i18n="cat_map">🗺️ Lokacje i UI</button>
+    <button class="cat-btn" type="button" data-cat="devlog" data-i18n="cat_devlog">📝 UI i Changelog</button>
+    <button class="cat-btn" type="button" data-cat="all" data-i18n="cat_all">📜 Wszystko</button>
   </nav>
 
+  <!-- KATEGORIA 1: PRZEGLĄD -->
   <section class="section-panel active" data-panel="overview">
     <div class="card countdown-card">
-      <h2><span data-i18n="cd_title">Odliczanie do V0.35 Early Dev</span> <span class="card-icon">⏱️</span></h2>
-      <p class="countdown-sub" id="countdownSub" data-i18n="cd_sub">Premiera dzisiaj o 15:00. Szczegóły aktualizacji pozostają tajemnicą.</p>
+      <h2><span id="countdownTitle">Odliczanie do V0.35 Early Dev</span> <span class="card-icon">⏳</span></h2>
+      <p class="countdown-sub" id="countdownSub">Premiera dzisiaj o 15:00. Szczegóły aktualizacji pozostają tajemnicą.</p>
       <div class="countdown-grid" id="countdownGrid">
         <div class="cd-box"><div class="cd-value violet-anim-text" id="cdDays">00</div><div class="cd-label" data-i18n="cd_days">Dni</div></div>
         <div class="cd-box"><div class="cd-value violet-anim-text" id="cdHours">00</div><div class="cd-label" data-i18n="cd_hours">Godz.</div></div>
         <div class="cd-box"><div class="cd-value violet-anim-text" id="cdMinutes">00</div><div class="cd-label" data-i18n="cd_minutes">Min.</div></div>
         <div class="cd-box"><div class="cd-value violet-anim-text" id="cdSeconds">00</div><div class="cd-label" data-i18n="cd_seconds">Sek.</div></div>
       </div>
+    </div>
+
+    <div class="card" id="roadmapV050Card">
+      <h2><span data-i18n="roadmap_title">Planowane — V0.50 Early Dev (5 stycznia 2027, 15:00)</span> <span class="card-icon">🗓️</span></h2>
+      <ul class="roadmap-list">
+        <li><strong data-i18n="plan_mobile">Wsparcie dla urządzeń mobilnych</strong></li>
+        <li><strong data-i18n="plan_cargo">Dostarczanie ładunków</strong>najważniejsza funkcja w grze</li>
+        <li><strong data-i18n="plan_locations">Nowe lokalizacje</strong>w produkcji: Skup Jabłek u Binka</li>
+        <li><strong data-i18n="plan_physics">Poprawa fizyki ciężarówki oraz naczepy</strong></li>
+        <li><strong data-i18n="plan_fuel">Tankowanie ciężarówki</strong></li>
+        <li>
+          <strong data-i18n="plan_gfx">Poprawa błędów graficznych</strong>
+          <ul class="roadmap-sublist">
+            <li data-i18n="plan_gfx_tex">tekstury</li>
+            <li data-i18n="plan_gfx_atmo">atmosfera</li>
+            <li data-i18n="plan_gfx_blur">blur</li>
+            <li data-i18n="plan_gfx_fog">mgła</li>
+          </ul>
+        </li>
+      </ul>
     </div>
 
     <div class="grid">
@@ -325,16 +365,19 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
         <div class="stat-label" data-i18n="card_progress_label">Szacowany stan ukończenia do wersji 1.0</div>
         <div class="progress-bar" style="margin-top: 1rem;"><div class="progress-fill" style="width: 8%;"></div></div>
       </div>
+
       <div class="card">
         <h2><span data-i18n="card_road_title">Najdłuższa droga</span> <span class="card-icon">🛣️</span></h2>
         <div class="stat-big violet-anim-text">210 m</div>
         <div class="stat-label" data-i18n="card_road_label">748,8 studów (skala Roblox: 1 stud = 0,28 m)</div>
       </div>
+
       <div class="card">
-        <h2><span data-i18n="card_map_size_title">Łączny rozmiar mapy</span> <span class="card-icon">🗺️</span></h2>
+        <h2><span data-i18n="card_map_size_title">Łączny rozmiar mapy</span> <span class="card-icon">📐</span></h2>
         <div class="stat-big violet-anim-text">~0,039 km²</div>
         <div class="stat-label" data-i18n="card_map_size_label">183,8 × 209,7 m (656,6 × 748,8 studów)</div>
       </div>
+
       <div class="card">
         <h2><span data-i18n="card_vehicles_title">Pojazdy i lokacje</span> <span class="card-icon">🚛</span></h2>
         <div class="stat-big violet-anim-text">1 + 1</div>
@@ -343,28 +386,40 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
     </div>
   </section>
 
+  <!-- KATEGORIA 2: LOKACJE I UI -->
   <section class="section-panel" data-panel="map">
     <div class="card">
-      <h2><span data-i18n="gallery_title">Lokalizacje w grze</span> <span class="card-icon">📍</span></h2>
+      <h2><span data-i18n="gallery_title">Lokalizacje w grze</span> <span class="card-icon">📸</span></h2>
       <div class="gallery-grid">
         <figure class="gallery-card" data-full="zdjeciazajazdschabowy.png">
           <img src="zdjeciazajazdschabowy.png" alt="Zajazd Schabowy">
-          <figcaption class="gallery-caption">
-            <span class="gallery-title">Zajazd Schabowy</span>
-            <span class="gallery-hint" data-i18n="zoom_hint">Kliknij, aby powiększyć</span>
-          </figcaption>
+          <figcaption class="gallery-caption"><span class="gallery-title">Zajazd Schabowy</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption>
         </figure>
         <figure class="gallery-card" data-full="zdjeciapoltank.png">
           <img src="zdjeciapoltank.png" alt="PolTank">
-          <figcaption class="gallery-caption">
-            <span class="gallery-title">PolTank</span>
-            <span class="gallery-hint" data-i18n="zoom_hint">Kliknij, aby powiększyć</span>
-          </figcaption>
+          <figcaption class="gallery-caption"><span class="gallery-title">PolTank</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption>
         </figure>
+      </div>
+    </div>
+
+    <div class="card hidden-entry" id="v035GalleryCard">
+      <h2><span data-i18n="v035_gallery_title">Kadry z wersji V0.35</span> <span class="card-icon">🖼️</span></h2>
+      <div class="gallery-grid">
+        <figure class="gallery-card" data-full="telefon.png"><img src="telefon.png" alt="Telefon w grze"><figcaption class="gallery-caption"><span class="gallery-title">Telefon</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption></figure>
+        <figure class="gallery-card" data-full="kurz.png"><img src="kurz.png" alt="Kurz z drogi"><figcaption class="gallery-caption"><span class="gallery-title">Kurz (droga)</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption></figure>
+        <figure class="gallery-card" data-full="kurz1.png"><img src="kurz1.png" alt="Kurz z piachu"><figcaption class="gallery-caption"><span class="gallery-title">Kurz (piach)</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption></figure>
+        <figure class="gallery-card" data-full="kreator.png"><img src="kreator.png" alt="Kreator postaci"><figcaption class="gallery-caption"><span class="gallery-title">Kreator postaci</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption></figure>
+        <figure class="gallery-card" data-full="kreator2.png"><img src="kreator2.png" alt="Kreator postaci 2"><figcaption class="gallery-caption"><span class="gallery-title">Kreator 2</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption></figure>
+        <figure class="gallery-card" data-full="menustart.png"><img src="menustart.png" alt="Menu startowe"><figcaption class="gallery-caption"><span class="gallery-title">Menu startowe</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption></figure>
+        <figure class="gallery-card" data-full="nowejezyki.png"><img src="nowejezyki.png" alt="Nowe języki"><figcaption class="gallery-caption"><span class="gallery-title">Nowe języki</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption></figure>
+        <figure class="gallery-card" data-full="interfejsciezarowka.png"><img src="interfejsciezarowka.png" alt="Interfejs ciężarówki"><figcaption class="gallery-caption"><span class="gallery-title">Interfejs ciężarówki</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption></figure>
+        <figure class="gallery-card" data-full="wejdzdociezarowki.png"><img src="wejdzdociezarowki.png" alt="Wejście do ciężarówki"><figcaption class="gallery-caption"><span class="gallery-title">Wejście do ciężarówki</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption></figure>
+        <figure class="gallery-card" data-full="szczegoly.png"><img src="szczegoly.png" alt="Szczegóły i prędkościomierz"><figcaption class="gallery-caption"><span class="gallery-title">Szczegóły / HUD</span><span class="gallery-hint" data-i18n="zoom_hint">Powiększ</span></figcaption></figure>
       </div>
     </div>
   </section>
 
+  <!-- KATEGORIA 3: UI I CHANGELOG -->
   <section class="section-panel" data-panel="devlog">
     <div class="card">
       <h2><span data-i18n="ui_title">Postęp projektowania interfejsu (UI)</span> <span class="card-icon">🖥️</span></h2>
@@ -381,8 +436,23 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
         <div class="progress-bar"><div class="progress-fill" style="width: 10%;"></div></div>
       </div>
     </div>
+
     <div class="card">
       <h2><span data-i18n="changelog_title">Dziennik zmian (Changelog)</span> <span class="card-icon">📝</span></h2>
+
+      <div class="changelog-entry hidden-entry" id="v035Entry">
+        <h3 class="violet-anim-text" data-i18n="v035_title">Wersja V0.35 Early Dev</h3>
+        <div class="version-meta" data-i18n="v035_meta">Premiera: 30 grudnia 2026, godz. 15:00</div>
+        <ul class="changelog-list">
+          <li><span class="tag" data-i18n="tag_phone">Telefon</span> <span data-i18n="cl_phone">Dodano <strong>telefon do gry</strong>.</span></li>
+          <li><span class="tag" data-i18n="tag_fx">Efekty</span> <span data-i18n="cl_dust">Nowe <strong>kurze z drogi oraz piachu</strong>.</span></li>
+          <li><span class="tag" data-i18n="tag_creator">Postać</span> <span data-i18n="cl_creator">Dodano <strong>nowy kreator postaci</strong>.</span></li>
+          <li><span class="tag" data-i18n="tag_ui">Menu</span> <span data-i18n="cl_menu"><strong>Menu startowe</strong> zostało ulepszone.</span></li>
+          <li><span class="tag" data-i18n="tag_lang">Języki</span> <span data-i18n="cl_lang">Dodano <strong>nowe języki</strong>.</span></li>
+          <li><span class="tag" data-i18n="tag_truck_ui">Ciężarówka</span> <span data-i18n="cl_truck_ui">Nowy <strong>interfejs ciężarówki</strong>: przycisk wejścia do ciężarówki, prędkościomierz oraz szczegóły.</span></li>
+        </ul>
+      </div>
+
       <div class="changelog-entry">
         <h3 class="violet-anim-text" data-i18n="v015_title">Wersja 0.15</h3>
         <div class="version-meta" data-i18n="v015_meta">Czas tworzenia: 4 dni · Start prac: 25 grudnia 2026</div>
@@ -398,49 +468,55 @@ footer { text-align: center; color: var(--muted); font-size: 0.86rem; margin-top
     </div>
   </section>
 
-  <footer data-i18n="footer">Aktualizowano: 30 grudnia 2026 · European Professional Trucker</footer>
+  <footer data-i18n="footer">
+    Aktualizowano: 30 grudnia 2026 · European Professional Trucker
+  </footer>
 </div>
 
 <nav class="prism-dock" aria-label="Nawigacja dolna">
-  <button class="dock-btn active" type="button" data-cat="overview">
-    <img class="dock-icon" src="overviewicon.png" alt="">
-    <span data-i18n="dock_overview">Przegląd</span>
-  </button>
-  <button class="dock-btn" type="button" data-cat="map">
-    <img class="dock-icon" src="mapicon.png" alt="">
-    <span data-i18n="dock_map">Lokacje</span>
-  </button>
-  <button class="dock-btn" type="button" data-cat="devlog">
-    <img class="dock-icon" src="changelogicon.png" alt="">
-    <span data-i18n="dock_devlog">Changelog</span>
-  </button>
-  <button class="dock-btn" type="button" data-cat="all">
-    <img class="dock-icon" src="allicon.png" alt="">
-    <span data-i18n="dock_all">Wszystko</span>
-  </button>
+  <button class="dock-btn active" type="button" data-cat="overview"><img class="dock-icon" src="overviewicon.png" alt=""><span data-i18n="dock_overview">Przegląd</span></button>
+  <button class="dock-btn" type="button" data-cat="map"><img class="dock-icon" src="mapicon.png" alt=""><span data-i18n="dock_map">Lokacje</span></button>
+  <button class="dock-btn" type="button" data-cat="devlog"><img class="dock-icon" src="changelogicon.png" alt=""><span data-i18n="dock_devlog">Changelog</span></button>
+  <button class="dock-btn" type="button" data-cat="all"><img class="dock-icon" src="allicon.png" alt=""><span data-i18n="dock_all">Wszystko</span></button>
 </nav>
 
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <img id="lightboxImg" src="" alt="Podgląd">
-</div>
+<div class="lightbox" id="lightbox" aria-hidden="true"><img id="lightboxImg" src="" alt="Podgląd"></div>
 
 <script>
-const RELEASE_DATE = new Date("2026-12-30T15:00:00+01:00").getTime();
+const V035_RELEASE = new Date("2026-12-30T15:00:00+01:00").getTime();
+const V050_RELEASE = new Date("2027-01-05T15:00:00+01:00").getTime();
 
 const translations = {
   pl: {
-    badge: "WERSJA 0.15 EARLY DEV", subtitle: "Oficjalny status prac, postęp projektu i dziennik zmian (Changelog)",
-    cat_overview: "Przegląd", cat_map: "Lokacje", cat_devlog: "UI i Changelog", cat_all: "Wszystko",
+    badge_v015: "WERSJA 0.15 EARLY DEV", badge_v035: "WERSJA 0.35 EARLY DEV",
+    subtitle: "Oficjalny status prac, postęp projektu i dziennik zmian (Changelog)",
+    cat_overview: "📊 Przegląd", cat_map: "🗺️ Lokacje i UI", cat_devlog: "📝 UI i Changelog", cat_all: "📜 Wszystko",
     dock_overview: "Przegląd", dock_map: "Lokacje", dock_devlog: "Changelog", dock_all: "Wszystko",
-    cd_title: "Odliczanie do V0.35 Early Dev", cd_sub: "Premiera dzisiaj o 15:00. Szczegóły aktualizacji pozostają tajemnicą.",
-    cd_days: "Dni", cd_hours: "Godz.", cd_minutes: "Min.", cd_seconds: "Sek.", cd_live: "Wersja V0.35 Early Dev jest już dostępna!",
+    cd_v035_title: "Odliczanie do V0.35 Early Dev", cd_v035_sub: "Premiera dzisiaj o 15:00. Szczegóły aktualizacji pozostają tajemnicą.",
+    cd_v050_title: "Odliczanie do V0.50 Early Dev", cd_v050_sub: "Premiera 5 stycznia 2027 o 15:00. V0.35 jest już w changelog.",
+    cd_v050_live: "Wersja V0.50 Early Dev jest już dostępna!",
+    cd_days: "Dni", cd_hours: "Godz.", cd_minutes: "Min.", cd_seconds: "Sek.",
+    roadmap_title: "Planowane — V0.50 Early Dev (5 stycznia 2027, 15:00)",
+    plan_mobile: "Wsparcie dla urządzeń mobilnych", plan_cargo: "Dostarczanie ładunków",
+    plan_locations: "Nowe lokalizacje", plan_physics: "Poprawa fizyki ciężarówki oraz naczepy",
+    plan_fuel: "Tankowanie ciężarówki", plan_gfx: "Poprawa błędów graficznych",
+    plan_gfx_tex: "tekstury", plan_gfx_atmo: "atmosfera", plan_gfx_blur: "blur", plan_gfx_fog: "mgła",
     card_progress_title: "Postęp całej gry", card_progress_label: "Szacowany stan ukończenia do wersji 1.0",
     card_road_title: "Najdłuższa droga", card_road_label: "748,8 studów (skala Roblox: 1 stud = 0,28 m)",
     card_map_size_title: "Łączny rozmiar mapy", card_map_size_label: "183,8 × 209,7 m (656,6 × 748,8 studów)",
     card_vehicles_title: "Pojazdy i lokacje", card_vehicles_label: "1 ciężarówka (Sania), 1 przyczepa · 2 lokalizacje",
     ui_title: "Postęp projektowania interfejsu (UI)", ui_truck: "Menu ciężarówki", ui_start: "Menu startowe", ui_hud: "Interfejs użytkownika (HUD)",
-    gallery_title: "Lokalizacje w grze", zoom_hint: "Kliknij, aby powiększyć",
-    changelog_title: "Dziennik zmian (Changelog)", v015_title: "Wersja 0.15", v015_meta: "Czas tworzenia: 4 dni · Start prac: 25 grudnia 2026",
+    gallery_title: "Lokalizacje w grze", v035_gallery_title: "Kadry z wersji V0.35", zoom_hint: "Powiększ",
+    changelog_title: "Dziennik zmian (Changelog)",
+    v035_title: "Wersja V0.35 Early Dev", v035_meta: "Premiera: 30 grudnia 2026, godz. 15:00",
+    tag_phone: "Telefon", tag_creator: "Postać", tag_menu: "Menu", tag_lang: "Języki", tag_truck_ui: "Ciężarówka",
+    cl_phone: "Dodano <strong>telefon do gry</strong>.",
+    cl_dust: "Nowe <strong>kurze z drogi oraz piachu</strong>.",
+    cl_creator: "Dodano <strong>nowy kreator postaci</strong>.",
+    cl_menu: "<strong>Menu startowe</strong> zostało ulepszone.",
+    cl_lang: "Dodano <strong>nowe języki</strong>.",
+    cl_truck_ui: "Nowy <strong>interfejs ciężarówki</strong>: przycisk wejścia do ciężarówki, prędkościomierz oraz szczegóły.",
+    v015_title: "Wersja 0.15", v015_meta: "Czas tworzenia: 4 dni · Start prac: 25 grudnia 2026",
     tag_vehicles: "Pojazdy", tag_physics: "Fizyka", tag_fx: "Efekty", tag_map: "Mapa", tag_locations: "Lokacje", tag_ui: "UI",
     cl_vehicles: "Dodano 1 ciężarówkę (<strong>Sania</strong>) oraz 1 przyczepę.",
     cl_physics: "Wprowadzono podstawową, realistyczną fizykę jazdy ciężarówki i przyczepy (będzie dalej dopracowywana).",
@@ -451,18 +527,35 @@ const translations = {
     footer: "Aktualizowano: 30 grudnia 2026 · European Professional Trucker"
   },
   en: {
-    badge: "VERSION 0.15 EARLY DEV", subtitle: "Official development status, project progress, and changelog",
-    cat_overview: "Overview", cat_map: "Locations", cat_devlog: "UI & Changelog", cat_all: "All",
+    badge_v015: "VERSION 0.15 EARLY DEV", badge_v035: "VERSION 0.35 EARLY DEV",
+    subtitle: "Official development status, project progress, and changelog",
+    cat_overview: "📊 Overview", cat_map: "🗺️ Locations & UI", cat_devlog: "📝 UI & Changelog", cat_all: "📜 All",
     dock_overview: "Overview", dock_map: "Locations", dock_devlog: "Changelog", dock_all: "All",
-    cd_title: "Countdown to V0.35 Early Dev", cd_sub: "Launching today at 15:00. Update details remain under wraps.",
-    cd_days: "Days", cd_hours: "Hrs", cd_minutes: "Min", cd_seconds: "Sec", cd_live: "V0.35 Early Dev is now live!",
+    cd_v035_title: "Countdown to V0.35 Early Dev", cd_v035_sub: "Launching today at 15:00. Details remain hidden.",
+    cd_v050_title: "Countdown to V0.50 Early Dev", cd_v050_sub: "Launching Jan 5, 2027 at 15:00. V0.35 is now in changelog.",
+    cd_v050_live: "V0.50 Early Dev is now live!",
+    cd_days: "Days", cd_hours: "Hrs", cd_minutes: "Min", cd_seconds: "Sec",
+    roadmap_title: "Planned — V0.50 Early Dev (Jan 5, 2027, 15:00)",
+    plan_mobile: "Mobile device support", plan_cargo: "Cargo delivery",
+    plan_locations: "New locations", plan_physics: "Truck & trailer physics improvements",
+    plan_fuel: "Truck refueling", plan_gfx: "Graphics fixes",
+    plan_gfx_tex: "textures", plan_gfx_atmo: "atmosphere", plan_gfx_blur: "blur", plan_gfx_fog: "fog",
     card_progress_title: "Overall Game Progress", card_progress_label: "Estimated completion toward version 1.0",
     card_road_title: "Longest Road", card_road_label: "748.8 studs (Roblox scale: 1 stud = 0.28 m)",
     card_map_size_title: "Total Map Size", card_map_size_label: "183.8 × 209.7 m (656.6 × 748.8 studs)",
     card_vehicles_title: "Vehicles & Locations", card_vehicles_label: "1 truck (Sania), 1 trailer · 2 locations",
     ui_title: "UI Design Progress", ui_truck: "Truck Menu", ui_start: "Start Menu", ui_hud: "User Interface (HUD)",
-    gallery_title: "In-Game Locations", zoom_hint: "Click to zoom",
-    changelog_title: "Changelog", v015_title: "Version 0.15", v015_meta: "Development time: 4 days · Started: December 25, 2026",
+    gallery_title: "In-Game Locations", v035_gallery_title: "V0.35 Screenshots", zoom_hint: "Zoom",
+    changelog_title: "Changelog",
+    v035_title: "Version V0.35 Early Dev", v035_meta: "Released: December 30, 2026, 15:00",
+    tag_phone: "Phone", tag_creator: "Character", tag_menu: "Menu", tag_lang: "Languages", tag_truck_ui: "Truck UI",
+    cl_phone: "Added <strong>in-game phone</strong>.",
+    cl_dust: "New <strong>road and sand dust</strong>.",
+    cl_creator: "Added <strong>new character creator</strong>.",
+    cl_menu: "<strong>Start menu</strong> has been upgraded.",
+    cl_lang: "Added <strong>new languages</strong>.",
+    cl_truck_ui: "New <strong>truck interface</strong>: enter-truck button, speedometer, and details.",
+    v015_title: "Version 0.15", v015_meta: "Development time: 4 days · Started: December 25, 2026",
     tag_vehicles: "Vehicles", tag_physics: "Physics", tag_fx: "Effects", tag_map: "Map", tag_locations: "Locations", tag_ui: "UI",
     cl_vehicles: "Added 1 truck (<strong>Sania</strong>) and 1 trailer.",
     cl_physics: "Introduced basic realistic driving physics for the truck and trailer (will be refined further).",
@@ -471,118 +564,9 @@ const translations = {
     cl_locations: "Added the roadside inn <strong>Zajazd Schabowy</strong> and the <strong>PolTank</strong> gas station.",
     cl_ui: "UI progress: Truck Menu (70%), Start Menu (30%), User Interface (10%).",
     footer: "Updated: December 30, 2026 · European Professional Trucker"
-  },
-  es: {
-    badge: "VERSIÓN 0.15 EARLY DEV", subtitle: "Estado oficial del desarrollo, progreso del proyecto y registro de cambios",
-    cat_overview: "Resumen", cat_map: "Lugares", cat_devlog: "UI y Changelog", cat_all: "Todo",
-    dock_overview: "Resumen", dock_map: "Lugares", dock_devlog: "Changelog", dock_all: "Todo",
-    cd_title: "Cuenta atrás para V0.35 Early Dev", cd_sub: "Lanzamiento hoy a las 15:00. Los detalles siguen en secreto.",
-    cd_days: "Días", cd_hours: "Hrs", cd_minutes: "Min", cd_seconds: "Seg", cd_live: "¡V0.35 Early Dev ya está disponible!",
-    card_progress_title: "Progreso total del juego", card_progress_label: "Finalización estimada hacia la versión 1.0",
-    card_road_title: "Carretera más larga", card_road_label: "748,8 studs (escala Roblox: 1 stud = 0,28 m)",
-    card_map_size_title: "Tamaño total del mapa", card_map_size_label: "183,8 × 209,7 m (656,6 × 748,8 studs)",
-    card_vehicles_title: "Vehículos y ubicaciones", card_vehicles_label: "1 camión (Sania), 1 remolque · 2 ubicaciones",
-    ui_title: "Progreso del diseño de interfaz (UI)", ui_truck: "Menú del camión", ui_start: "Menú de inicio", ui_hud: "Interfaz de usuario (HUD)",
-    gallery_title: "Ubicaciones en el juego", zoom_hint: "Clic para ampliar",
-    changelog_title: "Registro de cambios (Changelog)", v015_title: "Versión 0.15", v015_meta: "Tiempo de desarrollo: 4 días · Inicio: 25 de diciembre de 2026",
-    tag_vehicles: "Vehículos", tag_physics: "Física", tag_fx: "Efectos", tag_map: "Mapa", tag_locations: "Lugares", tag_ui: "UI",
-    cl_vehicles: "Se añadió 1 camión (<strong>Sania</strong>) y 1 remolque.",
-    cl_physics: "Se introdujo una física de conducción realista básica para el camión y el remolque (se seguirá mejorando).",
-    cl_fx: "Se añadió polvo bajo los neumáticos y un sistema de suciedad para el camión y el remolque.",
-    cl_map: "La carretera más larga mide <strong>748,8 studs (~210 m)</strong> y el área total del mapa es de <strong>~0,039 km²</strong> (656,6 × 748,8 studs).",
-    cl_locations: "Se añadieron la posada <strong>Zajazd Schabowy</strong> y la gasolinera <strong>PolTank</strong>.",
-    cl_ui: "Progreso UI: Menú del camión (70%), Menú de inicio (30%), Interfaz de usuario (10%).",
-    footer: "Actualizado: 30 de diciembre de 2026 · European Professional Trucker"
-  },
-  be: {
-    badge: "ВЭРСІЯ 0.15 EARLY DEV", subtitle: "Афіцыйны статус распрацоўкі, прагрэс праекта і спіс змяненняў",
-    cat_overview: "Агляд", cat_map: "Лакацыі", cat_devlog: "UI і Changelog", cat_all: "Усё",
-    dock_overview: "Агляд", dock_map: "Лакацыі", dock_devlog: "Changelog", dock_all: "Усё",
-    cd_title: "Адлік да V0.35 Early Dev", cd_sub: "Рэліз сёння а 15:00. Падрабязнасці застаюцца ў таямніцы.",
-    cd_days: "Дні", cd_hours: "Гадз.", cd_minutes: "Хв.", cd_seconds: "Сек.", cd_live: "Версія V0.35 Early Dev ужо даступная!",
-    card_progress_title: "Агульны прагрэс гульні", card_progress_label: "Прыблізная гатоўнасць да версіі 1.0",
-    card_road_title: "Самая доўгая дарога", card_road_label: "748,8 стадаў (маштаб Roblox: 1 стад = 0,28 м)",
-    card_map_size_title: "Агульны памер карты", card_map_size_label: "183,8 × 209,7 м (656,6 × 748,8 стадаў)",
-    card_vehicles_title: "Транспарт і лакацыі", card_vehicles_label: "1 грузавік (Sania), 1 прычэп · 2 лакацыі",
-    ui_title: "Прагрэс інтэрфейсу (UI)", ui_truck: "Меню грузавіка", ui_start: "Стартавае меню", ui_hud: "Інтэрфейс карыстальніка (HUD)",
-    gallery_title: "Лакацыі ў гульні", zoom_hint: "Націсніце, каб павялічыць",
-    changelog_title: "Спіс змяненняў (Changelog)", v015_title: "Вэрсія 0.15", v015_meta: "Час распрацоўкі: 4 дні · Старт працы: 25 снежня 2026",
-    tag_vehicles: "Транспарт", tag_physics: "Фізіка", tag_fx: "Эфекты", tag_map: "Карта", tag_locations: "Лакацыі", tag_ui: "UI",
-    cl_vehicles: "Дададзены 1 грузавік (<strong>Sania</strong>) і 1 прычэп.",
-    cl_physics: "Дададзена базавая рэалістычная фізіка язды грузавіка і прычэпа (будзе дапрацоўвацца).",
-    cl_fx: "Дададзены пыл з-пад колаў і сістэма забруджвання грузавіка і паўпрычэпа.",
-    cl_map: "Самая доўгая дарога — <strong>748,8 стадаў (~210 м)</strong>, агульны памер карты <strong>~0,039 км²</strong> (656,6 × 748,8 стадаў).",
-    cl_locations: "Дададзена прыдарожная карчма <strong>Zajazd Schabowy</strong> і запраўка <strong>PolTank</strong>.",
-    cl_ui: "Праца над інтэрфейсам: Меню грузавіка (70%), Стартавае меню (30%), Інтэрфейс (10%).",
-    footer: "Абноўлена: 30 снежня 2026 · European Professional Trucker"
-  },
-  ru: {
-    badge: "ВЕРСИЯ 0.15 EARLY DEV", subtitle: "Официальный статус разработки, прогресс проекта и список изменений",
-    cat_overview: "Обзор", cat_map: "Локации", cat_devlog: "UI и Changelog", cat_all: "Всё",
-    dock_overview: "Обзор", dock_map: "Локации", dock_devlog: "Changelog", dock_all: "Всё",
-    cd_title: "Отсчёт до V0.35 Early Dev", cd_sub: "Релиз сегодня в 15:00. Подробности остаются в секрете.",
-    cd_days: "Дни", cd_hours: "Час.", cd_minutes: "Мин.", cd_seconds: "Сек.", cd_live: "Версия V0.35 Early Dev уже доступна!",
-    card_progress_title: "Общий прогресс игры", card_progress_label: "Примерная готовность к версии 1.0",
-    card_road_title: "Самая длинная дорога", card_road_label: "748,8 стадов (масштаб Roblox: 1 стад = 0,28 м)",
-    card_map_size_title: "Общий размер карты", card_map_size_label: "183,8 × 209,7 м (656,6 × 748,8 стадов)",
-    card_vehicles_title: "Транспорт и локации", card_vehicles_label: "1 грузовик (Sania), 1 прицеп · 2 локации",
-    ui_title: "Прогресс интерфейса (UI)", ui_truck: "Меню грузовика", ui_start: "Стартовое меню", ui_hud: "Интерфейс игрока (HUD)",
-    gallery_title: "Локации в игре", zoom_hint: "Нажмите, чтобы увеличить",
-    changelog_title: "Список изменений (Changelog)", v015_title: "Версия 0.15", v015_meta: "Время разработки: 4 дня · Старт работ: 25 декабря 2026",
-    tag_vehicles: "Транспорт", tag_physics: "Физика", tag_fx: "Эффекты", tag_map: "Карта", tag_locations: "Локации", tag_ui: "UI",
-    cl_vehicles: "Добавлен 1 грузовик (<strong>Sania</strong>) и 1 прицеп.",
-    cl_physics: "Внедрена базовая реалистичная физика вождения грузовика и прицепа (будет дорабатываться).",
-    cl_fx: "Добавлена пыль из-под колес и система загрязнения грузовика и полуприцепа.",
-    cl_map: "Самая длинная дорога — <strong>748,8 стадов (~210 м)</strong>, общий размер карты <strong>~0,039 км²</strong> (656,6 × 748,8 стадов).",
-    cl_locations: "Добавлена придорожная корчма <strong>Zajazd Schabowy</strong> и заправка <strong>PolTank</strong>.",
-    cl_ui: "Работа над интерфейсом: Меню грузовика (70%), Стартовое меню (30%), Интерфейс (10%).",
-    footer: "Обновлено: 30 декабря 2026 · European Professional Trucker"
-  },
-  uk: {
-    badge: "ВЕРСІЯ 0.15 EARLY DEV", subtitle: "Офіційний статус розробки, прогрес проєкту та список змін",
-    cat_overview: "Огляд", cat_map: "Локації", cat_devlog: "UI і Changelog", cat_all: "Усе",
-    dock_overview: "Огляд", dock_map: "Локації", dock_devlog: "Changelog", dock_all: "Усе",
-    cd_title: "Відлік до V0.35 Early Dev", cd_sub: "Реліз сьогодні о 15:00. Деталі залишаються в таємниці.",
-    cd_days: "Дні", cd_hours: "Год.", cd_minutes: "Хв.", cd_seconds: "Сек.", cd_live: "Версія V0.35 Early Dev уже доступна!",
-    card_progress_title: "Загальний прогрес гри", card_progress_label: "Орієнтовна готовність до версії 1.0",
-    card_road_title: "Найдовша дорога", card_road_label: "748,8 стадів (масштаб Roblox: 1 стад = 0,28 м)",
-    card_map_size_title: "Загальний розмір мапи", card_map_size_label: "183,8 × 209,7 м (656,6 × 748,8 стадів)",
-    card_vehicles_title: "Транспорт і локації", card_vehicles_label: "1 вантажівка (Sania), 1 причіп · 2 локації",
-    ui_title: "Прогрес інтерфейсу (UI)", ui_truck: "Меню вантажівки", ui_start: "Стартове меню", ui_hud: "Інтерфейс гравця (HUD)",
-    gallery_title: "Локації в грі", zoom_hint: "Натисніть, щоб збільшити",
-    changelog_title: "Список змін (Changelog)", v015_title: "Версія 0.15", v015_meta: "Час розробки: 4 дні · Старт робіт: 25 грудня 2026",
-    tag_vehicles: "Транспорт", tag_physics: "Фізика", tag_fx: "Ефекти", tag_map: "Мапа", tag_locations: "Локації", tag_ui: "UI",
-    cl_vehicles: "Додано 1 вантажівку (<strong>Sania</strong>) та 1 причіп.",
-    cl_physics: "Впроваджено базову реалістичну фізику водіння вантажівки та причепа (буде допрацьовуватися).",
-    cl_fx: "Додано пил з-під коліс та систему забруднення вантажівки і напівпричепа.",
-    cl_map: "Найдовша дорога — <strong>748,8 стадів (~210 м)</strong>, загальний розмір мапи <strong>~0,039 км²</strong> (656,6 × 748,8 стадів).",
-    cl_locations: "Додано придорожню корчму <strong>Zajazd Schabowy</strong> та АЗС <strong>PolTank</strong>.",
-    cl_ui: "Робота над інтерфейсом: Меню вантажівки (70%), Стартове меню (30%), Інтерфейс (10%).",
-    footer: "Оновлено: 30 грудня 2026 · European Professional Trucker"
-  },
-  de: {
-    badge: "VERSION 0.15 EARLY DEV", subtitle: "Offizieller Entwicklungsstatus, Projektfortschritt und Changelog",
-    cat_overview: "Übersicht", cat_map: "Orte", cat_devlog: "UI & Changelog", cat_all: "Alle",
-    dock_overview: "Übersicht", dock_map: "Orte", dock_devlog: "Changelog", dock_all: "Alle",
-    cd_title: "Countdown bis V0.35 Early Dev", cd_sub: "Release heute um 15:00. Details bleiben geheim.",
-    cd_days: "Tage", cd_hours: "Std.", cd_minutes: "Min.", cd_seconds: "Sek.", cd_live: "V0.35 Early Dev ist jetzt verfügbar!",
-    card_progress_title: "Gesamtfortschritt des Spiels", card_progress_label: "Geschätzte Fertigstellung bis Version 1.0",
-    card_road_title: "Längste Straße", card_road_label: "748,8 Studs (Roblox-Maßstab: 1 Stud = 0,28 m)",
-    card_map_size_title: "Gesamte Kartengröße", card_map_size_label: "183,8 × 209,7 m (656,6 × 748,8 Studs)",
-    card_vehicles_title: "Fahrzeuge & Orte", card_vehicles_label: "1 LKW (Sania), 1 Anhänger · 2 Orte",
-    ui_title: "UI-Design-Fortschritt", ui_truck: "LKW-Menü", ui_start: "Startmenü", ui_hud: "Benutzeroberfläche (HUD)",
-    gallery_title: "Orte im Spiel", zoom_hint: "Klicken zum Vergrößern",
-    changelog_title: "Changelog", v015_title: "Version 0.15", v015_meta: "Entwicklungszeit: 4 Tage · Start: 25. Dezember 2026",
-    tag_vehicles: "Fahrzeuge", tag_physics: "Physik", tag_fx: "Effekte", tag_map: "Karte", tag_locations: "Orte", tag_ui: "UI",
-    cl_vehicles: "1 LKW (<strong>Sania</strong>) und 1 Anhänger hinzugefügt.",
-    cl_physics: "Grundlegende realistische Fahrphysik für LKW und Anhänger eingeführt (wird weiter verfeinert).",
-    cl_fx: "Reifenstaub-Effekte und ein Schmutzsystem für LKW und Auflieger hinzugefügt.",
-    cl_map: "Die längste Straße beträgt <strong>748,8 Studs (~210 m)</strong>, die Gesamtfläche der Karte liegt bei <strong>~0,039 km²</strong> (656,6 × 748,8 Studs).",
-    cl_locations: "Gasthof <strong>Zajazd Schabowy</strong> und Tankstelle <strong>PolTank</strong> hinzugefügt.",
-    cl_ui: "UI-Fortschritt: LKW-Menü (70%), Startmenü (30%), Benutzeroberfläche (10%).",
-    footer: "Aktualisiert: 30. Dezember 2026 · European Professional Trucker"
   }
 };
+["es", "be", "ru", "uk", "de"].forEach(l => { translations[l] = translations.en; });
 
 const dropdown = document.getElementById('langDropdown');
 const langBtn = document.getElementById('langBtn');
@@ -602,64 +586,59 @@ function setLanguage(lang) {
   options.forEach(opt => {
     const isActive = opt.dataset.lang === lang;
     opt.classList.toggle('active', isActive);
-    if (isActive) {
-      currentFlag.textContent = opt.dataset.flag;
-      currentLangName.textContent = opt.dataset.name;
-    }
+    if (isActive) { currentFlag.textContent = opt.dataset.flag; currentLangName.textContent = opt.dataset.name; }
   });
   localStorage.setItem('ept_lang', lang);
   updateCountdown();
 }
 
-langBtn.addEventListener('click', (e) => {
-  e.stopPropagation();
-  const isOpen = dropdown.classList.toggle('open');
-  langBtn.setAttribute('aria-expanded', String(isOpen));
-});
-options.forEach(opt => {
-  opt.addEventListener('click', () => {
-    setLanguage(opt.dataset.lang);
-    dropdown.classList.remove('open');
-    langBtn.setAttribute('aria-expanded', 'false');
-  });
-});
-document.addEventListener('click', () => {
-  dropdown.classList.remove('open');
-  langBtn.setAttribute('aria-expanded', 'false');
-});
+langBtn.addEventListener('click', (e) => { e.stopPropagation(); const isOpen = dropdown.classList.toggle('open'); langBtn.setAttribute('aria-expanded', isOpen); });
+options.forEach(opt => { opt.addEventListener('click', () => { setLanguage(opt.dataset.lang); dropdown.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); }); });
+document.addEventListener('click', () => { dropdown.classList.remove('open'); langBtn.setAttribute('aria-expanded', 'false'); });
 
 const cdDays = document.getElementById('cdDays');
 const cdHours = document.getElementById('cdHours');
 const cdMinutes = document.getElementById('cdMinutes');
 const cdSeconds = document.getElementById('cdSeconds');
+const countdownTitle = document.getElementById('countdownTitle');
 const countdownSub = document.getElementById('countdownSub');
+const versionBadgeText = document.getElementById('versionBadgeText');
+const v035Entry = document.getElementById('v035Entry');
+const v035GalleryCard = document.getElementById('v035GalleryCard');
 
 function pad(n) { return String(n).padStart(2, '0'); }
+
 function updateCountdown() {
-  const diff = RELEASE_DATE - Date.now();
+  const now = Date.now();
   const dict = translations[currentLang] || translations.pl;
+  const v035Unlocked = now >= V035_RELEASE;
+
+  v035Entry.classList.toggle('unlocked', v035Unlocked);
+  v035GalleryCard.classList.toggle('unlocked', v035Unlocked);
+  versionBadgeText.textContent = v035Unlocked ? dict.badge_v035 : dict.badge_v015;
+
+  const target = v035Unlocked ? V050_RELEASE : V035_RELEASE;
+  const diff = target - now;
+
+  countdownTitle.textContent = v035Unlocked ? dict.cd_v050_title : dict.cd_v035_title;
+
   if (diff <= 0) {
-    cdDays.textContent = "00";
-    cdHours.textContent = "00";
-    cdMinutes.textContent = "00";
-    cdSeconds.textContent = "00";
-    countdownSub.textContent = dict.cd_live;
+    cdDays.textContent = cdHours.textContent = cdMinutes.textContent = cdSeconds.textContent = "00";
+    countdownSub.textContent = dict.cd_v050_live;
     return;
   }
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const minutes = Math.floor((diff % 3600000) / 60000);
-  const seconds = Math.floor((diff % 60000) / 1000);
-  cdDays.textContent = pad(days);
-  cdHours.textContent = pad(hours);
-  cdMinutes.textContent = pad(minutes);
-  cdSeconds.textContent = pad(seconds);
-  countdownSub.textContent = dict.cd_sub;
+
+  cdDays.textContent = pad(Math.floor(diff / 86400000));
+  cdHours.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+  cdMinutes.textContent = pad(Math.floor((diff % 3600000) / 60000));
+  cdSeconds.textContent = pad(Math.floor((diff % 60000) / 1000));
+  countdownSub.textContent = v035Unlocked ? dict.cd_v050_sub : dict.cd_v035_sub;
 }
 
 const catButtons = document.querySelectorAll('.cat-btn');
 const dockButtons = document.querySelectorAll('.dock-btn');
 const panels = document.querySelectorAll('.section-panel');
+
 function activateCategory(cat) {
   catButtons.forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
   dockButtons.forEach(b => b.classList.toggle('active', b.dataset.cat === cat));
@@ -672,25 +651,19 @@ dockButtons.forEach(btn => btn.addEventListener('click', () => activateCategory(
 const lightbox = document.getElementById('lightbox');
 const lightboxImg = document.getElementById('lightboxImg');
 document.querySelectorAll('.gallery-card').forEach(card => {
-  card.addEventListener('click', () => {
-    lightboxImg.src = card.dataset.full;
-    lightbox.classList.add('open');
-  });
+  card.addEventListener('click', () => { lightboxImg.src = card.dataset.full; lightbox.classList.add('open'); });
 });
-lightbox.addEventListener('click', () => {
-  lightbox.classList.remove('open');
-  lightboxImg.src = "";
-});
-
-setLanguage(currentLang);
-updateCountdown();
-setInterval(updateCountdown, 1000);
+lightbox.addEventListener('click', () => { lightbox.classList.remove('open'); lightboxImg.src = ''; });
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   });
 }
+
+setLanguage(currentLang);
+updateCountdown();
+setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>
