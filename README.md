@@ -4,6 +4,10 @@ Oficjalny dziennik zmian strony statusowej i devloga dla projektu **European Pro
 
 ## 📜 Changelog strony
 
+### 2026-12-30 — Odliczanie do V0.35 Early Dev 
+* **Dodano:** kartę z odliczaniem na żywo (dni, godziny, minuty, sekundy) do wersji **V0.35 Early Dev** w sekcji **Przegląd**, z godziną premiery ustawioną na **15:00 (30 grudnia 2026)**
+* **Zaktualizowano:** tłumaczenia etykiet odliczania oraz komunikatu premiery we wszystkich 7 językach (`pl`, `en`, `es`, `be`, `ru`, `uk`, `de`).
+
 ### 2026-12-30 — Violet Prism Dock na mobile i usunięcie minimapy
 * **Dodano:** dolny dok nawigacyjny **Violet Prism Dock** (szklany efekt z fioletowym połyskiem, podświetleniem aktywnej sekcji i animacją refleksu, widoczny na telefonie oraz z obsługą bezpiecznych marginesów ekranu) oparty na 4 ikonach: `overviewicon.png`, `mapicon.png`, `changelogicon.png` oraz `allicon.png`.
 * **Zmieniono:** usunięto sekcję minimapy ze strony; zakładka lokacji prezentuje galerię zdjęć w lightboxie.
