@@ -225,7 +225,7 @@ h1 {
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 1.25rem;
   margin-bottom: 1.25rem;
 }
@@ -621,9 +621,15 @@ footer {
     </div>
 
     <div class="card">
-      <h2><span data-i18n="card_road_title">Zbudowana droga</span> <span class="card-icon">🛣️</span></h2>
+      <h2><span data-i18n="card_road_title">Najdłuższa droga</span> <span class="card-icon">🛣️</span></h2>
       <div class="stat-big violet-anim-text">210 m</div>
       <div class="stat-label" data-i18n="card_road_label">748,8 studów (skala Roblox: 1 stud = 0,28 m)</div>
+    </div>
+
+    <div class="card">
+      <h2><span data-i18n="card_map_size_title">Łączny rozmiar mapy</span> <span class="card-icon">📐</span></h2>
+      <div class="stat-big violet-anim-text">~0,039 km²</div>
+      <div class="stat-label" data-i18n="card_map_size_label">183,8 × 209,7 m (656,6 × 748,8 studów)</div>
     </div>
 
     <div class="card">
@@ -684,7 +690,7 @@ footer {
       </div>
     </div>
     <div class="minimap-footer">
-      <span data-i18n="map_info_left">Długość odcinka: 748,8 studów (~210 m)</span>
+      <span data-i18n="map_info_left">Najdłuższa droga: 748,8 studów (~210 m) · Mapa: ~0,039 km²</span>
       <span id="zoomLabel">100%</span>
     </div>
   </div>
@@ -718,7 +724,7 @@ footer {
         <li><span class="tag" data-i18n="tag_vehicles">Pojazdy</span> <span data-i18n="cl_vehicles">Dodano 1 ciężarówkę (<strong>Sania</strong>) oraz 1 przyczepę.</span></li>
         <li><span class="tag" data-i18n="tag_physics">Fizyka</span> <span data-i18n="cl_physics">Wprowadzono podstawową, realistyczną fizykę jazdy ciężarówki i przyczepy (będzie dalej dopracowywana).</span></li>
         <li><span class="tag" data-i18n="tag_fx">Efekty</span> <span data-i18n="cl_fx">Dodano wydobywający się kurz spod opon oraz system brudzenia się ciężarówki i naczepy.</span></li>
-        <li><span class="tag" data-i18n="tag_map">Mapa</span> <span data-i18n="cl_map">Zbudowano <strong>748,8 studów (~210 m)</strong> drogi.</span></li>
+        <li><span class="tag" data-i18n="tag_map">Mapa</span> <span data-i18n="cl_map">Najdłuższa droga ma <strong>748,8 studów (~210 m)</strong>, a łączny rozmiar mapy to <strong>~0,039 km²</strong> (656,6 × 748,8 studów).</span></li>
         <li><span class="tag" data-i18n="tag_locations">Lokacje</span> <span data-i18n="cl_locations">Dodano przydrożną karczmę <strong>Zajazd Schabowy</strong> oraz stację benzynową <strong>PolTank</strong>.</span></li>
         <li><span class="tag" data-i18n="tag_ui">UI</span> <span data-i18n="cl_ui">Prace nad interfejsem: Menu ciężarówki (70%), Menu startowe (30%), Interfejs użytkownika (10%).</span></li>
       </ul>
@@ -741,8 +747,10 @@ const translations = {
     subtitle: "Oficjalny status prac, postęp projektu i dziennik zmian (Changelog)",
     card_progress_title: "Postęp całej gry",
     card_progress_label: "Szacowany stan ukończenia do wersji 1.0",
-    card_road_title: "Zbudowana droga",
+    card_road_title: "Najdłuższa droga",
     card_road_label: "748,8 studów (skala Roblox: 1 stud = 0,28 m)",
+    card_map_size_title: "Łączny rozmiar mapy",
+    card_map_size_label: "183,8 × 209,7 m (656,6 × 748,8 studów)",
     card_vehicles_title: "Pojazdy i lokacje",
     card_vehicles_label: "1 ciężarówka (Sania), 1 przyczepa · 2 lokalizacje",
     ui_title: "Postęp projektowania interfejsu (UI)",
@@ -753,7 +761,7 @@ const translations = {
     map_pins_btn: "Znaczniki: ON",
     map_pins_off: "Znaczniki: OFF",
     map_reset_btn: "Reset",
-    map_info_left: "Długość odcinka: 748,8 studów (~210 m)",
+    map_info_left: "Najdłuższa droga: 748,8 studów (~210 m) · Mapa: ~0,039 km²",
     pin_zajazd: "🍽️ Zajazd Schabowy",
     pin_poltank: "⛽ PolTank",
     gallery_title: "Lokalizacje w grze",
@@ -766,7 +774,7 @@ const translations = {
     cl_vehicles: "Dodano 1 ciężarówkę (<strong>Sania</strong>) oraz 1 przyczepę.",
     cl_physics: "Wprowadzono podstawową, realistyczną fizykę jazdy ciężarówki i przyczepy (będzie dalej dopracowywana).",
     cl_fx: "Dodano wydobywający się kurz spod opon oraz system brudzenia się ciężarówki i naczepy.",
-    cl_map: "Zbudowano <strong>748,8 studów (~210 m)</strong> drogi.",
+    cl_map: "Najdłuższa droga ma <strong>748,8 studów (~210 m)</strong>, a łączny rozmiar mapy to <strong>~0,039 km²</strong> (656,6 × 748,8 studów).",
     cl_locations: "Dodano przydrożną karczmę <strong>Zajazd Schabowy</strong> oraz stację benzynową <strong>PolTank</strong>.",
     cl_ui: "Prace nad interfejsem: Menu ciężarówki (70%), Menu startowe (30%), Interfejs użytkownika (10%).",
     footer: "Aktualizowano: 30 grudnia 2026 · European Professional Trucker"
@@ -776,8 +784,10 @@ const translations = {
     subtitle: "Official development status, project progress, and changelog",
     card_progress_title: "Overall Game Progress",
     card_progress_label: "Estimated completion toward version 1.0",
-    card_road_title: "Built Road",
+    card_road_title: "Longest Road",
     card_road_label: "748.8 studs (Roblox scale: 1 stud = 0.28 m)",
+    card_map_size_title: "Total Map Size",
+    card_map_size_label: "183.8 × 209.7 m (656.6 × 748.8 studs)",
     card_vehicles_title: "Vehicles & Locations",
     card_vehicles_label: "1 truck (Sania), 1 trailer · 2 locations",
     ui_title: "UI Design Progress",
@@ -788,7 +798,7 @@ const translations = {
     map_pins_btn: "Pins: ON",
     map_pins_off: "Pins: OFF",
     map_reset_btn: "Reset",
-    map_info_left: "Segment length: 748.8 studs (~210 m)",
+    map_info_left: "Longest road: 748.8 studs (~210 m) · Map: ~0.039 km²",
     pin_zajazd: "🍽️ Zajazd Schabowy",
     pin_poltank: "⛽ PolTank",
     gallery_title: "In-Game Locations",
@@ -801,7 +811,7 @@ const translations = {
     cl_vehicles: "Added 1 truck (<strong>Sania</strong>) and 1 trailer.",
     cl_physics: "Introduced basic realistic driving physics for the truck and trailer (will be refined further).",
     cl_fx: "Added tire dust particles and a dirt buildup system for the truck and trailer.",
-    cl_map: "Built <strong>748.8 studs (~210 m)</strong> of road.",
+    cl_map: "Longest road is <strong>748.8 studs (~210 m)</strong>, and total map area is <strong>~0.039 km²</strong> (656.6 × 748.8 studs).",
     cl_locations: "Added the roadside inn <strong>Zajazd Schabowy</strong> and the <strong>PolTank</strong> gas station.",
     cl_ui: "UI progress: Truck Menu (70%), Start Menu (30%), User Interface (10%).",
     footer: "Updated: December 30, 2026 · European Professional Trucker"
@@ -811,8 +821,10 @@ const translations = {
     subtitle: "Estado oficial del desarrollo, progreso del proyecto y registro de cambios",
     card_progress_title: "Progreso total del juego",
     card_progress_label: "Finalización estimada hacia la versión 1.0",
-    card_road_title: "Carretera construida",
+    card_road_title: "Carretera más larga",
     card_road_label: "748,8 studs (escala Roblox: 1 stud = 0,28 m)",
+    card_map_size_title: "Tamaño total del mapa",
+    card_map_size_label: "183,8 × 209,7 m (656,6 × 748,8 studs)",
     card_vehicles_title: "Vehículos y ubicaciones",
     card_vehicles_label: "1 camión (Sania), 1 remolque · 2 ubicaciones",
     ui_title: "Progreso del diseño de interfaz (UI)",
@@ -823,7 +835,7 @@ const translations = {
     map_pins_btn: "Marcadores: ON",
     map_pins_off: "Marcadores: OFF",
     map_reset_btn: "Reiniciar",
-    map_info_left: "Longitud: 748,8 studs (~210 m)",
+    map_info_left: "Carretera más larga: 748,8 studs (~210 m) · Mapa: ~0,039 km²",
     pin_zajazd: "🍽️ Zajazd Schabowy",
     pin_poltank: "⛽ PolTank",
     gallery_title: "Ubicaciones en el juego",
@@ -836,7 +848,7 @@ const translations = {
     cl_vehicles: "Se añadió 1 camión (<strong>Sania</strong>) y 1 remolque.",
     cl_physics: "Se introdujo una física de conducción realista básica para el camión y el remolque (se seguirá mejorando).",
     cl_fx: "Se añadió polvo bajo los neumáticos y un sistema de suciedad para el camión y el remolque.",
-    cl_map: "Se construyeron <strong>748,8 studs (~210 m)</strong> de carretera.",
+    cl_map: "La carretera más larga mide <strong>748,8 studs (~210 m)</strong> y el área total del mapa es de <strong>~0,039 km²</strong> (656,6 × 748,8 studs).",
     cl_locations: "Se añadieron la posada <strong>Zajazd Schabowy</strong> y la gasolinera <strong>PolTank</strong>.",
     cl_ui: "Progreso UI: Menú del camión (70%), Menú de inicio (30%), Interfaz de usuario (10%).",
     footer: "Actualizado: 30 de diciembre de 2026 · European Professional Trucker"
@@ -846,8 +858,10 @@ const translations = {
     subtitle: "Афіцыйны статус распрацоўкі, прагрэс праекта і спіс змяненняў",
     card_progress_title: "Агульны прагрэс гульні",
     card_progress_label: "Прыблізная гатоўнасць да версіі 1.0",
-    card_road_title: "Пабудаваная дарога",
+    card_road_title: "Самая доўгая дарога",
     card_road_label: "748,8 стадаў (маштаб Roblox: 1 стад = 0,28 м)",
+    card_map_size_title: "Агульны памер карты",
+    card_map_size_label: "183,8 × 209,7 м (656,6 × 748,8 стадаў)",
     card_vehicles_title: "Транспарт і лакацыі",
     card_vehicles_label: "1 грузавік (Sania), 1 прычэп · 2 лакацыі",
     ui_title: "Прагрэс інтэрфейсу (UI)",
@@ -858,7 +872,7 @@ const translations = {
     map_pins_btn: "Меткі: ON",
     map_pins_off: "Меткі: OFF",
     map_reset_btn: "Скід",
-    map_info_left: "Даўжыня: 748,8 стадаў (~210 м)",
+    map_info_left: "Самая доўгая дарога: 748,8 стадаў (~210 м) · Карта: ~0,039 км²",
     pin_zajazd: "🍽️ Zajazd Schabowy",
     pin_poltank: "⛽ PolTank",
     gallery_title: "Лакацыі ў гульні",
@@ -871,7 +885,7 @@ const translations = {
     cl_vehicles: "Дададзены 1 грузавік (<strong>Sania</strong>) і 1 прычэп.",
     cl_physics: "Дададзена базавая рэалістычная фізіка язды грузавіка і прычэпа (будзе дапрацоўвацца).",
     cl_fx: "Дададзены пыл з-пад колаў і сістэма забруджвання грузавіка і паўпрычэпа.",
-    cl_map: "Пабудавана <strong>748,8 стадаў (~210 м)</strong> дарогі.",
+    cl_map: "Самая доўгая дарога — <strong>748,8 стадаў (~210 м)</strong>, агульны памер карты — <strong>~0,039 км²</strong> (656,6 × 748,8 стадаў).",
     cl_locations: "Дададзена прыдарожная карчма <strong>Zajazd Schabowy</strong> і запраўка <strong>PolTank</strong>.",
     cl_ui: "Праца над інтэрфейсам: Меню грузавіка (70%), Стартавае меню (30%), Інтэрфейс (10%).",
     footer: "Абноўлена: 30 снежня 2026 · European Professional Trucker"
@@ -881,8 +895,10 @@ const translations = {
     subtitle: "Официальный статус разработки, прогресс проекта и список изменений",
     card_progress_title: "Общий прогресс игры",
     card_progress_label: "Примерная готовность к версии 1.0",
-    card_road_title: "Построенная дорога",
+    card_road_title: "Самая длинная дорога",
     card_road_label: "748,8 стадов (масштаб Roblox: 1 стад = 0,28 м)",
+    card_map_size_title: "Общий размер карты",
+    card_map_size_label: "183,8 × 209,7 м (656,6 × 748,8 стадов)",
     card_vehicles_title: "Транспорт и локации",
     card_vehicles_label: "1 грузовик (Sania), 1 прицеп · 2 локации",
     ui_title: "Прогресс интерфейса (UI)",
@@ -893,7 +909,7 @@ const translations = {
     map_pins_btn: "Метки: ON",
     map_pins_off: "Метки: OFF",
     map_reset_btn: "Сброс",
-    map_info_left: "Длина: 748,8 стадов (~210 м)",
+    map_info_left: "Самая длинная дорога: 748,8 стадов (~210 м) · Карта: ~0,039 км²",
     pin_zajazd: "🍽️ Zajazd Schabowy",
     pin_poltank: "⛽ PolTank",
     gallery_title: "Локации в игре",
@@ -906,7 +922,7 @@ const translations = {
     cl_vehicles: "Добавлен 1 грузовик (<strong>Sania</strong>) и 1 прицеп.",
     cl_physics: "Внедрена базовая реалистичная физика вождения грузовика и прицепа (будет дорабатываться).",
     cl_fx: "Добавлена пыль из-под колес и система загрязнения грузовика и полуприцепа.",
-    cl_map: "Построено <strong>748,8 стадов (~210 м)</strong> дороги.",
+    cl_map: "Самая длинная дорога — <strong>748,8 стадов (~210 м)</strong>, общий размер карты — <strong>~0,039 км²</strong> (656,6 × 748,8 стадов).",
     cl_locations: "Добавлена придорожная корчма <strong>Zajazd Schabowy</strong> и заправка <strong>PolTank</strong>.",
     cl_ui: "Работа над интерфейсом: Меню грузовика (70%), Стартовое меню (30%), Интерфейс (10%).",
     footer: "Обновлено: 30 декабря 2026 · European Professional Trucker"
@@ -916,8 +932,10 @@ const translations = {
     subtitle: "Офіційний статус розробки, прогрес проєкту та список змін",
     card_progress_title: "Загальний прогрес гри",
     card_progress_label: "Орієнтовна готовність до версії 1.0",
-    card_road_title: "Побудована дорога",
+    card_road_title: "Найдовша дорога",
     card_road_label: "748,8 стадів (масштаб Roblox: 1 стад = 0,28 м)",
+    card_map_size_title: "Загальний розмір мапи",
+    card_map_size_label: "183,8 × 209,7 м (656,6 × 748,8 стадів)",
     card_vehicles_title: "Транспорт і локації",
     card_vehicles_label: "1 вантажівка (Sania), 1 причіп · 2 локації",
     ui_title: "Прогрес інтерфейсу (UI)",
@@ -928,7 +946,7 @@ const translations = {
     map_pins_btn: "Мітки: ON",
     map_pins_off: "Мітки: OFF",
     map_reset_btn: "Скинути",
-    map_info_left: "Довжина: 748,8 стадів (~210 м)",
+    map_info_left: "Найдовша дорога: 748,8 стадів (~210 м) · Мапа: ~0,039 км²",
     pin_zajazd: "🍽️ Zajazd Schabowy",
     pin_poltank: "⛽ PolTank",
     gallery_title: "Локації в грі",
@@ -941,7 +959,7 @@ const translations = {
     cl_vehicles: "Додано 1 вантажівку (<strong>Sania</strong>) та 1 причіп.",
     cl_physics: "Впроваджено базову реалістичну фізику водіння вантажівки та причепа (буде допрацьовуватися).",
     cl_fx: "Додано пил з-під коліс та систему забруднення вантажівки і напівпричепа.",
-    cl_map: "Побудовано <strong>748,8 стадів (~210 м)</strong> дороги.",
+    cl_map: "Найдовша дорога — <strong>748,8 стадів (~210 м)</strong>, загальний розмір мапи — <strong>~0,039 км²</strong> (656,6 × 748,8 стадів).",
     cl_locations: "Додано придорожню корчму <strong>Zajazd Schabowy</strong> та АЗС <strong>PolTank</strong>.",
     cl_ui: "Робота над інтерфейсом: Меню вантажівки (70%), Стартове меню (30%), Інтерфейс (10%).",
     footer: "Оновлено: 30 грудня 2026 · European Professional Trucker"
@@ -951,8 +969,10 @@ const translations = {
     subtitle: "Offizieller Entwicklungsstatus, Projektfortschritt und Changelog",
     card_progress_title: "Gesamtfortschritt des Spiels",
     card_progress_label: "Geschätzte Fertigstellung bis Version 1.0",
-    card_road_title: "Gebaute Straße",
+    card_road_title: "Längste Straße",
     card_road_label: "748,8 Studs (Roblox-Maßstab: 1 Stud = 0,28 m)",
+    card_map_size_title: "Gesamte Kartengröße",
+    card_map_size_label: "183,8 × 209,7 m (656,6 × 748,8 Studs)",
     card_vehicles_title: "Fahrzeuge & Orte",
     card_vehicles_label: "1 LKW (Sania), 1 Anhänger · 2 Orte",
     ui_title: "UI-Design-Fortschritt",
@@ -963,7 +983,7 @@ const translations = {
     map_pins_btn: "Marker: AN",
     map_pins_off: "Marker: AUS",
     map_reset_btn: "Reset",
-    map_info_left: "Strecke: 748,8 Studs (~210 m)",
+    map_info_left: "Längste Straße: 748,8 Studs (~210 m) · Karte: ~0,039 km²",
     pin_zajazd: "🍽️ Zajazd Schabowy",
     pin_poltank: "⛽ PolTank",
     gallery_title: "Orte im Spiel",
@@ -976,7 +996,7 @@ const translations = {
     cl_vehicles: "1 LKW (<strong>Sania</strong>) und 1 Anhänger hinzugefügt.",
     cl_physics: "Grundlegende realistische Fahrphysik für LKW und Anhänger eingeführt (wird weiter verfeinert).",
     cl_fx: "Reifenstaub-Effekte und ein Schmutzsystem für LKW und Auflieger hinzugefügt.",
-    cl_map: "<strong>748,8 Studs (~210 m)</strong> Straße gebaut.",
+    cl_map: "Die längste Straße beträgt <strong>748,8 Studs (~210 m)</strong>, die Gesamtfläche der Karte liegt bei <strong>~0,039 km²</strong> (656,6 × 748,8 Studs).",
     cl_locations: "Gasthof <strong>Zajazd Schabowy</strong> und Tankstelle <strong>PolTank</strong> hinzugefügt.",
     cl_ui: "UI-Fortschritt: LKW-Menü (70%), Startmenü (30%), Benutzeroberfläche (10%).",
     footer: "Aktualisiert: 30. Dezember 2026 · European Professional Trucker"
